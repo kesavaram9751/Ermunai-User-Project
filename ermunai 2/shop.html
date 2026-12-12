@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Organic Millet Mixes, Podis & Soups | Ermunai Organic Farm Foods</title>
+<meta name="description" content="Shop organic millet mixes, idli podis, ready-to-cook foods and herbal soup mixes from Chennai.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="shop">
+<section class="page-hero has-bg" data-bg="idliLeaf" data-w="1800">
+  <div class="wrap">
+    <div class="crumbs fade-up"><a href="index.html">Home</a> / <span>Shop</span></div>
+    <h1 id="shopTitle" class="fade-up d1">Shop the Harvest</h1>
+    <p id="shopSub" class="fade-up d2">Millet mixes, idli podis, instant soups and herbal goodness — made the heritage way.</p>
+  </div>
+</section>
+
+<section style="padding-top:3rem">
+  <div class="wrap shop">
+    <aside class="filters">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h4 style="margin:0">Search</h4><button class="icon-btn burger" data-close aria-label="Close filters" style="width:36px;height:36px"><span data-ic="x"></span></button></div>
+      <input class="inp" id="shopSearch" placeholder="Search products…" style="margin-top:.8rem">
+      <h4>Categories</h4>
+      <div id="fcats"></div>
+      <h4>Max price</h4>
+      <input type="range" class="range" id="price" min="50" max="1000" step="10" value="1000">
+      <div class="range-val"><span>₹50</span><span id="priceVal">₹1,000</span></div>
+      <h4>Highlights</h4>
+      <label class="chk"><input type="checkbox" class="ftag" value="Bestseller"> Bestsellers</label>
+      <label class="chk"><input type="checkbox" class="ftag" value="New"> New arrivals</label>
+      <label class="chk"><input type="checkbox" class="ftag" value="Combo"> Combo offers</label>
+    </aside>
+    <div>
+      <div class="toolbar">
+        <span class="count" id="resCount"></span>
+        <div class="toolbar-r">
+          <button class="btn btn-ghost filter-btn" style="padding:.6rem 1.1rem"><span data-ic="filter" style="display:contents"></span> Filters</button>
+          <select class="sel" id="sort" aria-label="Sort">
+            <option value="popular">Sort: Popular</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="name">Name: A–Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-products" id="shopGrid"></div>
+    </div>
+  </div>
+</section>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

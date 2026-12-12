@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="scroll-smooth" lang="en">
+<html lang="en">
 <head>
   <meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8"/>
@@ -7,121 +7,56 @@
   <title>Create Account | Ermunai Organic</title>
   <meta content="Create your account at Ermunai Organic marketplace to purchase organic millets, instant ready mixes, and earn rewards." name="description"/>
   <link rel="icon" href="./images/logo.jpg" sizes="32x32" type="image/png">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          "colors": {
-            "primary": "#0d631b",
-            "success-leaf": "#43A047",
-            "surface": "#fbf9f3",
-            "on-surface": "#1b1c19",
-            "on-surface-variant": "#40493d",
-            "outline-variant": "#bfcaba",
-            "earth-dark": "#4E342E",
-            "glass-stroke": "rgba(46, 125, 50, 0.1)"
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="preconnect" href="https://svbsrgxqgzuibrrsywix.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/site.css?v=20261213">
 </head>
-<body class="bg-surface text-on-surface flex min-h-screen items-center justify-center p-4 selection:bg-primary/20 antialiased">
-  
-  <div class="w-full max-w-md p-8 bg-white/70 backdrop-blur-md rounded-2xl border border-glass-stroke shadow-xl space-y-6">
-    <div class="text-center space-y-2">
-      <a href="index.html" class="inline-flex items-center gap-2">
-        <img class="w-12 h-12 rounded-full border border-glass-stroke" src="./images/logo.jpg" alt="Logo"/>
-      </a>
-      <h2 class="text-2xl font-extrabold text-primary">Create Account</h2>
-      <p class="text-xs text-on-surface-variant">Sign up to claim your 100 welcome Reward Points!</p>
-    </div>
-
-    <form id="signupForm" class="space-y-4">
-      <div class="space-y-1">
-        <label class="block text-xs font-bold text-primary uppercase tracking-widest" for="email">Email Address</label>
-        <input type="email" id="email" required class="w-full px-4 py-2.5 border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm" placeholder="you@example.com"/>
-      </div>
-      <div class="space-y-1">
-        <label class="block text-xs font-bold text-primary uppercase tracking-widest" for="password">Password</label>
-        <input type="password" id="password" required class="w-full px-4 py-2.5 border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm" placeholder="Minimum 6 characters"/>
-      </div>
-      <button type="submit" id="submitBtn" class="w-full bg-primary text-white font-bold py-3 rounded-lg hover:opacity-90 active:scale-95 transition-all text-sm shadow-md flex items-center justify-center gap-2">
-        Register <span class="material-symbols-outlined text-sm">person_add</span>
-      </button>
-    </form>
-
-    <div class="text-center text-xs space-y-2">
-      <p class="text-on-surface-variant font-medium">Already have an account? <a class="text-primary font-bold hover:underline" href="login.html">Login</a></p>
-      <p id="msg" class="font-bold text-success-leaf"></p>
-    </div>
+<body data-page="signup" data-nav="none">
+<main>
+<section class="auth">
+  <div class="auth-art"><div data-img="riceField" data-w="1100" data-eager data-alt=""></div>
+    <span class="eyebrow" style="color:var(--turmeric)">Where Heritage Meets Health</span>
+    <h2>Join the Ermunai family</h2>
+    <p>Create an account to check out faster, track your orders and save favourites to your wishlist.</p>
   </div>
-
-  <div id="siteFooter"></div>
-
-  <script type="module">
-    import { initializeApp } from "./js/supabase-compat.js";
-    import { getAuth, createUserWithEmailAndPassword, onAuthStateChanged } from "./js/supabase-compat.js";
-    import { getSupabase, doc, setDoc } from "./js/supabase-compat.js";
-const app = initializeApp();
-    const auth = getAuth(app);
-    const db = getSupabase(app);
-
-    const form = document.getElementById("signupForm");
-    const msg = document.getElementById("msg");
-    const submitBtn = document.getElementById("submitBtn");
-
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        window.location.href = "index.html";
-      }
-    });
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      msg.textContent = "";
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Creating your account...";
-
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
-
-      try {
-        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-        const user = userCredential.user;
-        
-        // Write default profile details to user document
-        await setDoc(doc(db, "users", user.uid), {
-          role: "Customer",
-          email: user.email,
-          rewardPoints: 100,
-          referralCount: 0,
-          wishlist: [],
-          createdAt: new Date().toISOString()
-        });
-
-        localStorage.setItem("user", email);
-        msg.textContent = "Account created successfully! Redirecting...";
-        msg.className = "font-bold text-success-leaf text-xs";
-
-        setTimeout(() => {
-          window.location.href = "index.html";
-        }, 800);
-      } catch (err) {
-        msg.textContent = err.message.replace("Supabase: ", "");
-        msg.className = "font-bold text-error text-xs";
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = `Register <span class="material-symbols-outlined text-sm">person_add</span>`;
-      }
-    });
-  </script>
-  <script type="module">
-    import { mountStorefrontFooter } from "./js/ermunai-components.js";
-    mountStorefrontFooter("siteFooter");
-  </script>
+  <div class="auth-form"><form class="panel" id="signupForm">
+    <div class="crumbs"><a href="index.html">← Back to store</a></div>
+    <h1>Create account</h1>
+    <p class="muted">It only takes a minute.</p>
+    <div class="field-l"><label for="email">Email</label><input class="inp" id="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+    <div class="field-l"><label for="password">Password</label><input class="inp" id="password" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters"></div>
+    <button class="btn btn-primary btn-block" id="submitBtn" type="submit">Create account</button>
+    <p class="form-msg" id="msg" role="alert"></p>
+    <p class="auth-switch">Already have an account? <a href="login.html" id="switchLink">Sign in</a></p>
+  </form></div>
+</section>
+</main>
+<script type="module" src="./js/site.js?v=20261212"></script>
+<script type="module">
+  import { auth, db } from "./js/site.js?v=20261212";
+  import { createUserWithEmailAndPassword, onAuthStateChanged, doc, setDoc } from "./js/supabase-compat.js?v=20261211";
+  const raw = new URLSearchParams(location.search).get("redirect") || "";
+  const redirectTo = /^[a-z0-9][\w\-./?=&%#]*$/i.test(raw) && !raw.includes("//") ? raw : "index.html";
+  if (raw) document.getElementById("switchLink").href = "login.html?redirect=" + encodeURIComponent(redirectTo);
+  const form = document.getElementById("signupForm"), msg = document.getElementById("msg"), btn = document.getElementById("submitBtn");
+  let creating = false;
+  onAuthStateChanged(auth, user => { if (user && !creating) location.href = redirectTo; });
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    msg.textContent = ""; btn.disabled = true; btn.textContent = "Creating your account…"; creating = true;
+    try {
+      const { user } = await createUserWithEmailAndPassword(auth, form.email.value.trim(), form.password.value);
+      await setDoc(doc(db, "users", user.uid), { role: "Customer", email: user.email, rewardPoints: 100, referralCount: 0, wishlist: [], createdAt: new Date().toISOString() });
+      localStorage.setItem("user", user.email);
+      msg.textContent = "Account created! Redirecting…"; msg.className = "form-msg ok";
+      setTimeout(() => { location.href = redirectTo; }, 800);
+    } catch (err) {
+      creating = false;
+      msg.textContent = String(err.message || err).replace("Supabase: ", ""); msg.className = "form-msg err";
+      btn.disabled = false; btn.textContent = "Create account";
+    }
+  });
+</script>
 </body>
 </html>

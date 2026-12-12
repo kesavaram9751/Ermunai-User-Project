@@ -7,469 +7,69 @@
   <title>Erumunai Admin — Orders</title>
 
   <!-- icons / fonts -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    crossorigin="anonymous" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="admin-theme.css">
-
-  <style>
-    :root {
-      --primary: #4a7c59;
-      --accent: #f0ad4e;
-      --text: #333;
-      --bg: #f7f7f7;
-      --white: #fff;
-      --radius: 8px;
-      --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      --transition: 0.25s;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0
-    }
-
-    body {
-      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* Sidebar */
-            a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .sidebar {
-            width: 250px;
-            background: var(--primary);
-            color: var(--white);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 2rem 1rem;
-        }
-
-        .menu-toggle {
-            display: none;
-            width: 42px;
-            height: 42px;
-            border: none;
-            border-radius: var(--radius);
-            background: var(--primary);
-            color: var(--white);
-            cursor: pointer;
-            align-items: center;
-            justify-content: center;
-            flex: 0 0 42px;
-        }
-
-        .menu-toggle span,
-        .menu-toggle span::before,
-        .menu-toggle span::after {
-            content: "";
-            display: block;
-            width: 20px;
-            height: 2px;
-            background: currentColor;
-            border-radius: 999px;
-            position: relative;
-        }
-
-        .menu-toggle span::before {
-            position: absolute;
-            top: -6px;
-        }
-
-        .menu-toggle span::after {
-            position: absolute;
-            top: 6px;
-        }
-
-        .sidebar-backdrop {
-            display: none;
-        }
-
-        .sidebar h2 {
-            margin-bottom: 2rem;
-            font-size: 1.25rem;
-        }
-
-        .nav {
-            list-style: none;
-            width: 100%;
-        }
-
-        .nav li+li {
-            margin-top: 1rem;
-        }
-
-        .nav a {
-            display: block;
-            padding: 0.75rem 1rem;
-            border-radius: var(--radius);
-        }
-
-        .nav a:hover,
-        .nav a.active {
-            background: var(--accent);
-        }
-
-    /* Main */
-    .main {
-      flex: 1;
-      padding: 24px;
-      overflow: auto
-    }
-
-    .main h1 {
-      color: var(--primary);
-      margin-bottom: 12px
-    }
-
-    .admin-heading {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 12px;
-    }
-
-    .admin-heading h1 {
-      margin-bottom: 0;
-    }
-
-    /* Status message */
-    #statusMessage {
-      display: none;
-      padding: 12px;
-      border-radius: 8px;
-      margin-bottom: 12px;
-      font-weight: 600
-    }
-
-    #statusMessage.success {
-      background: #d4edda;
-      color: #155724;
-      border: 1px solid #c3e6cb;
-      display: block
-    }
-
-    #statusMessage.error {
-      background: #f8d7da;
-      color: #721c24;
-      border: 1px solid #f5c6cb;
-      display: block
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: var(--white);
-      box-shadow: var(--shadow);
-      border-radius: 8px;
-      overflow: hidden;
-      font-size: 13px;
-    }
-
-    thead {
-      background: var(--primary);
-      color: #fff
-    }
-
-    th,
-    td {
-      padding: 12px 14px;
-      text-align: left;
-      border-bottom: 1px solid #eee;
-      vertical-align: top
-    }
-
-    tbody tr:hover {
-      background: #fafafa
-    }
-
-    .products-list {
-      font-size: 0.92rem;
-      color: #333;
-      white-space: pre-wrap
-    }
-
-    .payment-breakdown {
-      display: grid;
-      gap: 8px;
-      min-width: 180px;
-    }
-
-    .payment-breakdown-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      color: var(--admin-muted, #61705d);
-      line-height: 1.35;
-    }
-
-    .payment-breakdown-row strong {
-      color: var(--admin-green, #0d631b);
-    }
-
-    select {
-      padding: 6px;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-      cursor: pointer
-    }
-
-    /* Responsive */
-    @media (max-width:800px) {
-      body {
-        display: block;
-        height: auto;
-      }
-
-      .sidebar {
-        position: fixed;
-        inset: 0 auto 0 0;
-        width: min(82vw, 290px);
-        max-width: 290px;
-        padding: 1.25rem 1rem;
-        align-items: center;
-        transform: translateX(-105%);
-        transition: transform var(--transition);
-        z-index: 1200;
-        box-shadow: 8px 0 24px rgba(0, 0, 0, 0.18);
-      }
-
-      .sidebar.open {
-        transform: translateX(0);
-      }
-
-      .sidebar-backdrop.show {
-        display: block;
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.45);
-        z-index: 1100;
-      }
-
-      .sidebar h2 {
-        margin-bottom: 1.25rem;
-        text-align: center;
-        font-size: 1.1rem;
-      }
-
-      .nav {
-        display: block;
-        overflow: visible;
-        padding-bottom: 0;
-      }
-
-      .nav li+li {
-        margin-top: 0.75rem;
-      }
-
-      .nav a {
-        white-space: normal;
-        padding: 0.75rem 1rem;
-        font-size: 0.95rem;
-      }
-
-      .main {
-        padding: 1rem;
-        min-width: 0;
-      }
-
-      .main h1 {
-        font-size: 1.35rem;
-      }
-
-      .menu-toggle {
-        display: inline-flex;
-      }
-
-      .orders-table,
-      .orders-table > thead,
-      .orders-table > tbody,
-      .orders-table > thead > tr,
-      .orders-table > tbody > tr,
-      .orders-table > thead > tr > th,
-      .orders-table > tbody > tr > td {
-        display: block
-      }
-
-      .orders-table > thead {
-        display: none
-      }
-
-      .orders-table > tbody > tr {
-        margin-bottom: 12px;
-        border: 1px solid rgba(46, 125, 50, 0.14);
-        border-radius: 18px;
-        padding: 14px;
-        background: #fff
-      }
-
-      .orders-table > tbody > tr > td {
-        display: grid;
-        grid-template-columns: 112px minmax(0, 1fr);
-        align-items: start;
-        column-gap: 16px;
-        min-height: 34px;
-        padding: 10px 0;
-        position: static;
-        border-bottom: 0;
-        text-align: left;
-        overflow-wrap: anywhere;
-      }
-
-      .orders-table > tbody > tr > td:before {
-        content: attr(data-label);
-        position: static;
-        width: auto;
-        font-weight: 700;
-        color: var(--primary);
-        text-align: left;
-        overflow-wrap: normal;
-      }
-
-      .orders-table > tbody > tr > td > * {
-        min-width: 0;
-      }
-
-      .orders-table > tbody > tr > td[data-label="Payment / Total"] {
-        text-align: left;
-      }
-
-      .orders-table > tbody > tr > td[data-label="Address"],
-      .orders-table > tbody > tr > td[data-label="Products"] {
-        text-align: left;
-      }
-
-      .orders-table > tbody > tr > td[data-label="Payment / Total"]:before {
-        white-space: normal;
-      }
-
-      .payment-breakdown {
-        width: 100%;
-        min-width: 0;
-        text-align: left;
-      }
-
-      .payment-breakdown-row {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: baseline;
-        gap: 10px;
-      }
-
-      .payment-breakdown-row span,
-      .payment-breakdown-row strong {
-        min-width: 0;
-        justify-self: end;
-        white-space: nowrap;
-      }
-
-      .products-list {
-        text-align: left
-      }
-
-      .orders-table select,
-      .orders-table .download-invoice {
-        width: 100%;
-        min-height: 38px;
-      }
-
-      .orders-table .download-invoice {
-        border: 1px solid rgba(46, 125, 50, 0.2);
-        border-radius: 8px;
-        background: var(--admin-green, #0d631b);
-        color: #fff;
-        font-weight: 800;
-        padding: 8px 12px;
-      }
-    }
-
-    @media (max-width:520px) {
-      .sidebar {
-        width: min(86vw, 280px);
-        padding: 1rem 0.85rem;
-      }
-
-      .main {
-        padding: 0.8rem;
-      }
-
-      .orders-table > tbody > tr > td {
-        grid-template-columns: 100px minmax(0, 1fr);
-        column-gap: 14px;
-        font-size: 0.9rem;
-      }
-
-      .orders-table > tbody > tr > td:before {
-        width: auto;
-      }
-
-      select {
-        max-width: 100%;
-      }
-
-      .payment-breakdown {
-        width: 100%;
-      }
-
-      .payment-breakdown-row {
-        gap: 10px;
-      }
-    }
-  </style>
 </head>
 
-<body>
+<body class="admin-app">
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-    <aside class="sidebar">
-        <div class="admin-brand">
-            <div class="admin-brand-icon"><span class="material-symbols-outlined">eco</span></div>
-            <div>
-                <span class="admin-brand-title">Admin Portal</span>
-                <span class="admin-brand-subtitle">Ermunai Organic</span>
-            </div>
+  <aside class="sidebar" id="sidebar" aria-label="Admin navigation">
+    <a class="admin-brand" href="admin-dashboard.html">
+      <img src="logo.jpg" alt="Ermunai" width="40" height="40">
+      <div>
+        <span class="admin-brand-title">Ermunai Admin</span>
+        <span class="admin-brand-subtitle">Organic Farm Foods</span>
+      </div>
+    </a>
+    <ul class="nav">
+      <li class="nav-label">Overview</li>
+      <li><a href="admin-dashboard.html"><span class="material-symbols-outlined">space_dashboard</span><span>Dashboard</span></a></li>
+      <li class="nav-label">Store</li>
+      <li><a href="dashboard-product-page.html"><span class="material-symbols-outlined">inventory_2</span><span>Products</span></a></li>
+      <li><a href="dashboard-order-page.html" class="active" aria-current="page"><span class="material-symbols-outlined">receipt_long</span><span>Orders</span></a></li>
+      <li class="nav-label">Website</li>
+      <li><a href="site-control.html"><span class="material-symbols-outlined">web</span><span>Site Control</span></a></li>
+      <li><a href="daashboard-setting.html"><span class="material-symbols-outlined">settings</span><span>Settings</span></a></li>
+      <li class="nav-label">Business</li>
+      <li><a href="control-center.html"><span class="material-symbols-outlined">insights</span><span>Control Center</span></a></li>
+    </ul>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <span class="avatar" id="adminUserAvatar">A</span>
+        <div>
+          <strong id="adminUserRole">Administrator</strong>
+          <span id="adminUserEmail">Signed in</span>
         </div>
-        <ul class="nav">
-            <li><a href="admin-dashboard.html" data-page="dashboard"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a></li>
-            <li><a href="dashboard-product-page.html" data-page="products"><span class="material-symbols-outlined">inventory_2</span><span>Product Manager</span></a></li>
-            <li><a href="dashboard-order-page.html" data-page="orders" class="active"><span class="material-symbols-outlined">shopping_bag</span><span>Order Manager</span></a></li>
-            <li><a href="site-control.html" data-page="site-control"><span class="material-symbols-outlined">tune</span><span>Site Control</span></a></li>
-            <li><a href="control-center.html" data-page="control-center"><span class="material-symbols-outlined">admin_panel_settings</span><span>Control Center</span></a></li>
-            <li><a href="daashboard-setting.html" data-page="settings"><span class="material-symbols-outlined">settings</span><span>Settings & CMS</span></a></li>
-        </ul>
-        <div class="sidebar-spacer"></div>
-        <div class="sidebar-footer">
-            <div class="sidebar-user">
-                <strong>Role: Super Admin</strong>
-                <span>ermunaiorganicfarm@gmail.com</span>
-            </div>
-            <button class="sidebar-logout" id="logoutBtn" type="button">
-                <span class="material-symbols-outlined">logout</span>
-                <span>Logout</span>
-            </button>
-        </div>
-    </aside>
+      </div>
+      <button class="sidebar-logout" id="logoutBtn" type="button">
+        <span class="material-symbols-outlined">logout</span>
+        <span>Sign out</span>
+      </button>
+    </div>
+  </aside>
 
   <div class="main">
-    <div class="admin-heading">
+    <header class="topbar">
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
-        <span></span>
+        <span class="material-symbols-outlined">menu</span>
       </button>
-      <h1>Customer Orders</h1>
-    </div>
+      <div class="topbar-title">
+        <h1>Orders</h1>
+        <p>Track payments, update status and download invoices.</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="icon-link" href="https://ermunaiorganicfarmfoods.com" target="_blank" rel="noopener" title="View store">
+          <span class="material-symbols-outlined">storefront</span><span class="label-md">View store</span>
+        </a>
+        <button class="ghost-btn " type="button" title="Sign out" data-logout-proxy><span class="material-symbols-outlined">logout</span><span class="label-md">Sign out</span></button>
+      </div>
+    </header>
 
+    <div class="content">
     <div id="statusMessage"></div>
 
+    <div class="card table-card">
+      <div class="table-wrap">
     <table class="orders-table">
       <thead>
         <tr>
@@ -486,10 +86,13 @@
       </thead>
       <tbody id="ordersTable">
         <tr>
-          <td colspan="9" style="text-align:center;padding:20px">⏳ Loading orders…</td>
+          <td colspan="9" style="text-align:center;padding:20px"><span class="spinner" aria-hidden="true"></span> Loading orders…</td>
         </tr>
       </tbody>
     </table>
+      </div>
+    </div>
+    </div>
   </div>
 
   <script type="module">
@@ -561,7 +164,7 @@ const app = initializeApp();
 
     // load orders — sorts by datePlaced (descending)
     async function loadOrders() {
-      ordersTable.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:20px"><i class="fas fa-circle-notch fa-spin"></i> Loading orders...</td></tr>';
+      ordersTable.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:20px"><span class="spinner" aria-hidden="true"></span> Loading orders…</td></tr>';
       try {
         const ordersRef = collection(db, 'orders');
         const q = query(ordersRef, orderBy('datePlaced', 'desc'));
@@ -736,6 +339,7 @@ const app = initializeApp();
       }
     });
   </script>
+  <script type="module" src="admin-shell.js"></script>
 </body>
 
 </html>

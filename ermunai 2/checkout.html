@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Ermunai Organic Farm Foods</title>
+<meta name="description" content="Secure checkout for Ermunai Organic Farm Foods.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="checkout">
+<section class="page-hero" style="padding:3.5rem 0 2.5rem">
+  <div class="wrap">
+    <div class="crumbs fade-up"><a href="index.html">Home</a> / <a href="cart.html">Cart</a> / <span>Checkout</span></div>
+    <h1 class="fade-up d1">Checkout</h1>
+  </div>
+</section>
+<section style="padding-top:3rem">
+  <div class="wrap">
+    <div class="stepper"><span class="on"><i>1</i>Cart</span><hr><span class="on"><i>2</i>Details &amp; Payment</span><hr><span><i>3</i>Confirmation</span></div>
+    <div class="cart-layout" id="coWrap">
+      <form id="coForm" class="panel">
+        <h3>Contact</h3>
+        <div class="form-grid">
+          <div class="field-l"><label>Full name</label><input class="inp" required placeholder="Your name"></div>
+          <div class="field-l"><label>Mobile (WhatsApp)</label><input class="inp" required type="tel" pattern="[0-9+ ]{10,14}" placeholder="10-digit mobile"></div>
+          <div class="field-l full"><label>Email</label><input class="inp" type="email" placeholder="you@example.com"></div>
+        </div>
+        <h3 style="margin-top:2rem">Delivery address</h3>
+        <div class="form-grid">
+          <div class="field-l full"><label>Address</label><input class="inp" required placeholder="House no, street, area"></div>
+          <div class="field-l"><label>City</label><input class="inp" required placeholder="City"></div>
+          <div class="field-l"><label>PIN code</label><input class="inp" required pattern="\d{6}" maxlength="6" inputmode="numeric" placeholder="6-digit PIN"></div>
+          <div class="field-l"><label>State</label><select class="inp"><option>Tamil Nadu</option><option>Karnataka</option><option>Kerala</option><option>Andhra Pradesh</option><option>Telangana</option><option>Maharashtra</option><option>Other</option></select></div>
+          <div class="field-l"><label>Landmark (optional)</label><input class="inp" placeholder="Near…"></div>
+        </div>
+        <h3 style="margin-top:2rem">Payment</h3>
+        <div class="paym">
+          <label><input type="radio" name="pay" checked><div>UPI / Cards / Net banking<small>Secure payment via Razorpay</small></div></label>
+          <label><input type="radio" name="pay"><div>Cash on Delivery<small>Available for select PIN codes</small></div></label>
+        </div>
+      </form>
+      <div class="panel summary" id="coSummary"></div>
+    </div>
+  </div>
+</section>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

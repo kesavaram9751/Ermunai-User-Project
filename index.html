@@ -1,7 +1,6 @@
 <!DOCTYPE html>
-<html class="scroll-smooth" lang="en">
+<html lang="en">
 <head>
-  <link rel="preload" as="image" href="./images/banner2.webp" fetchpriority="high">
   <title>Traditional South Indian Food Online | Ermunai Organic Farm Foods</title>
   <meta name="description" content="Shop millet mixes, idli podis and instant soups from Ermunai Organic Farm Foods in Chennai.">
   <link rel="canonical" href="https://ermunaiorganicfarmfoods.com/">
@@ -46,825 +45,234 @@
       ]
     }
   </script>
-  <link rel="stylesheet" href="./css/home-utilities.css">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap" rel="stylesheet"/></noscript>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&amp;icon_names=arrow_forward,chevron_left,chevron_right,eco,grid_view,inventory_2,logout,menu,payments,schedule,search,shopping_cart,star,visibility&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&amp;icon_names=arrow_forward,chevron_left,chevron_right,eco,grid_view,inventory_2,logout,menu,payments,schedule,search,shopping_cart,star,visibility&amp;display=swap" rel="stylesheet"/></noscript>
-  <link rel="stylesheet" href="./css/ermunai-marketplace.css">
-
-  <style>
-    html,
-    body {
-      max-width: 100%;
-      overflow-x: hidden;
-    }
-    .glass-nav {
-      background: rgba(251, 249, 243, 0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-    }
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-      vertical-align: middle;
-    }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.75);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(46, 125, 50, 0.1);
-    }
-    .bento-card {
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .bento-card:hover {
-      transform: translateY(-4px);
-    }
-    .home-hero {
-      min-height: calc(100vh - 72px);
-      display: grid;
-      align-items: end;
-      position: relative;
-      width: 100%;
-      max-width: 100vw;
-      overflow: hidden;
-    }
-    .home-hero-content,
-    .home-hero-copy {
-      min-width: 0;
-    }
-    #heroTitle,
-    #heroSubtitle {
-      overflow-wrap: anywhere;
-    }
-    #heroTitle {
-      white-space: pre-line;
-    }
-    .home-hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(20, 18, 14, .78) 0%, rgba(20, 18, 14, .52) 42%, rgba(20, 18, 14, .14) 100%),
-        linear-gradient(0deg, rgba(251, 249, 243, 1) 0%, rgba(251, 249, 243, 0) 22%);
-      pointer-events: none;
-    }
-    .hero-media {
-      position: absolute;
-      inset: 0;
-      background-size: cover;
-      background-position: center;
-      transform: scale(1.02);
-      opacity: 1;
-      transition: opacity .45s ease, transform 6s ease;
-    }
-    .hero-media.is-changing {
-      opacity: .4;
-      transform: scale(1.04);
-    }
-    .market-search {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto auto;
-      gap: 10px;
-      background: rgba(255, 253, 247, .94);
-      border: 1px solid rgba(255, 255, 255, .35);
-      box-shadow: 0 20px 60px rgba(0,0,0,.18);
-      backdrop-filter: blur(14px);
-    }
-    .category-strip {
-      scrollbar-width: none;
-    }
-    .category-strip::-webkit-scrollbar {
-      display: none;
-    }
-    .commerce-card {
-      background: rgba(255, 253, 247, .88);
-      border: 1px solid rgba(46, 125, 50, .12);
-      box-shadow: 0 18px 40px rgba(13, 99, 27, .08);
-    }
-    #freshArrivals {
-      overflow: visible;
-    }
-    .fresh-arrivals-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-      align-items: start;
-      overflow: visible;
-    }
-    @media (min-width: 1024px) {
-      .fresh-arrivals-layout {
-        grid-template-columns: minmax(320px, .9fr) minmax(0, 1.45fr);
-        align-items: stretch;
-      }
-      .fresh-arrivals-sidebar {
-        align-self: stretch;
-        position: relative;
-        overflow: visible;
-      }
-      .fresh-arrivals-panel {
-        position: sticky;
-        top: 112px;
-        min-height: 420px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .fresh-arrivals-grid {
-        align-content: start;
-      }
-    }
-    .section-kicker {
-      color: #0d631b;
-      font-size: .72rem;
-      font-weight: 900;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-    .hero-carousel-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, .55);
-      background: rgba(255, 255, 255, .14);
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      backdrop-filter: blur(12px);
-      transition: background .18s ease, transform .18s ease;
-    }
-    .hero-carousel-btn:hover {
-      background: rgba(255, 255, 255, .24);
-      transform: translateY(-1px);
-    }
-    .hero-carousel-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.46);
-      border: 1px solid rgba(255,255,255,.7);
-      transition: width .2s ease, background .2s ease;
-    }
-    .hero-carousel-dot.active {
-      width: 30px;
-      background: #fff;
-    }
-    @media (max-width: 760px) {
-      .home-hero {
-        min-height: auto;
-        padding-block: 0 28px;
-      }
-      .home-hero::after {
-        background:
-          linear-gradient(180deg, rgba(20, 18, 14, .28) 0%, rgba(20, 18, 14, .72) 36%, rgba(20, 18, 14, .82) 100%),
-          linear-gradient(0deg, rgba(251, 249, 243, 1) 0%, rgba(251, 249, 243, 0) 18%);
-      }
-      .hero-media {
-        background-position: center top;
-      }
-      #heroEyebrow {
-        max-width: 100%;
-        white-space: normal;
-        overflow-wrap: anywhere;
-      }
-      #heroTitle {
-        font-size: clamp(2.35rem, 11vw, 3.4rem);
-        line-height: 1.02;
-      }
-      #heroSubtitle {
-        line-height: 1.75;
-      }
-      .hero-actions {
-        display: grid;
-        grid-template-columns: 1fr;
-      }
-      .hero-actions a {
-        width: 100%;
-        min-width: 0;
-      }
-      .market-search {
-        width: 100%;
-        grid-template-columns: 1fr;
-        padding: 16px;
-      }
-      .market-search a,
-      .market-search input {
-        width: 100%;
-        min-width: 0;
-      }
-      .hero-carousel-controls {
-        display: none;
-      }
-    }
-  </style>
+    <link rel="preconnect" href="https://svbsrgxqgzuibrrsywix.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/site.css?v=20261213">
 </head>
-<body class="bg-surface text-on-surface font-sans selection:bg-primary-fixed selection:text-on-primary-fixed antialiased">
-  <div id="siteHeader"></div>
+<body data-page="home">
+<main>
 
-  <main class="pt-[72px]">
-    <section class="home-hero">
-      <div id="heroImage" class="hero-media" style="background-image: url('./images/banner2.webp')"></div>
-      <div class="home-hero-content relative z-10 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full pb-10 md:pb-14">
-        <div class="home-hero-copy max-w-3xl text-white pt-12 md:pt-24">
-          <span id="heroEyebrow" class="inline-flex items-center rounded-full bg-white/90 text-primary px-4 py-2 font-extrabold text-xs uppercase tracking-widest mb-5">Where Heritage Meets Health</span>
-          <h1 id="heroTitle" class="text-4xl md:text-[72px] font-black leading-[.98] tracking-tight max-w-3xl">Traditional South Indian Food Online</h1>
-          <p id="heroSubtitle" class="mt-6 text-base md:text-xl text-white/90 leading-8 max-w-2xl">Traditional rice and millet mixes, podis, and soups made for everyday kitchens.</p>
-          <div class="hero-actions flex flex-wrap gap-3 mt-8">
-            <a id="primaryCta" href="shop.html" class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary text-white px-7 py-4 font-extrabold shadow-xl hover:bg-primary-container active:scale-95 transition-all">
-              Shop the Harvest <span class="material-symbols-outlined">arrow_forward</span>
-            </a>
-            <a id="secondaryCta" href="about.html" class="inline-flex items-center justify-center rounded-lg border border-white/70 px-7 py-4 font-extrabold text-white hover:bg-white/10 active:scale-95 transition-all">Our Story</a>
-          </div>
-        </div>
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <!-- floating leaves (parallax) -->
+  <div class="leaf-float" style="left:3%;top:14%;width:60px" data-speed=".25"><svg viewBox="0 0 60 60"><path d="M10 50C10 25 28 8 52 8c0 26-18 42-42 42z" fill="#a9bf8e"/><path d="M10 50L40 20" stroke="#4f7d3a" stroke-width="2"/></svg></div>
+  <div class="leaf-float" style="left:44%;top:8%;width:34px" data-speed=".45"><svg viewBox="0 0 60 60"><path d="M10 50C10 25 28 8 52 8c0 26-18 42-42 42z" fill="#e0a43a"/></svg></div>
+  <div class="leaf-float" style="left:52%;bottom:26%;width:22px" data-speed=".6"><svg viewBox="0 0 20 20"><ellipse cx="10" cy="10" rx="5" ry="8" fill="#d9b98a"/></svg></div>
 
-        <div class="market-search rounded-xl p-3 mt-10 max-w-5xl">
-          <label class="relative min-w-0">
-            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
-            <input id="homeSearchInput" class="w-full h-14 rounded-lg border border-outline-variant bg-white pl-12 pr-4 text-sm font-semibold outline-none focus:border-primary focus:ring-4 focus:ring-primary/10" placeholder="Search for podi, millet mix, soup..." type="search">
-          </label>
-          <a href="shop.html" id="homeSearchButton" class="h-14 rounded-lg bg-primary px-6 text-white font-extrabold inline-flex items-center justify-center gap-2">
-            Search <span class="material-symbols-outlined text-lg">search</span>
-          </a>
-          <a href="shop.html" class="h-14 rounded-lg border border-outline-variant bg-white px-6 text-primary font-extrabold inline-flex items-center justify-center gap-2">
-            Catalog <span class="material-symbols-outlined text-lg">grid_view</span>
-          </a>
-        </div>
-
-        <div class="category-strip flex gap-3 overflow-x-auto pt-5 pb-1">
-          <a class="shrink-0 rounded-full bg-white/90 px-5 py-3 text-sm font-extrabold text-primary shadow-sm" href="shop.html?category=readyToCookMixes">Ready-to-cook Instant Mixes</a>
-          <a class="shrink-0 rounded-full bg-white/90 px-5 py-3 text-sm font-extrabold text-primary shadow-sm" href="shop.html?category=instantSoup">Instant Soup Mix</a>
-          <a class="shrink-0 rounded-full bg-white/90 px-5 py-3 text-sm font-extrabold text-primary shadow-sm" href="shop.html?category=idliPodi">Idli Podi's</a>
-          <a class="shrink-0 rounded-full bg-white/90 px-5 py-3 text-sm font-extrabold text-primary shadow-sm" href="shop.html?category=instant">Instant Products</a>
-          <a class="shrink-0 rounded-full bg-white/90 px-5 py-3 text-sm font-extrabold text-primary shadow-sm" href="shop.html?category=readytoserve">Ready to Serve</a>
-          <a class="shrink-0 rounded-full bg-white/90 px-5 py-3 text-sm font-extrabold text-primary shadow-sm" href="shop.html?category=combo">Combo Offers</a>
-          <a class="shrink-0 rounded-full bg-white/90 px-5 py-3 text-sm font-extrabold text-primary shadow-sm" href="shop.html?category=herbal">Herbal Products</a>
-        </div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow fade-up">Where Heritage Meets Health</span>
+      <h1>
+        <span class="split-line"><span>Traditional</span></span>
+        <span class="split-line"><span>South Indian food,</span></span>
+        <span class="split-line"><span><span class="ital">made the</span> <span class="under">heritage way<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14C60 4 140 3 297 10" stroke="#e0a43a" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span>.</span></span>
+      </h1>
+      <p class="hero-lead fade-up d1">Native rice &amp; millet mixes, idli podis and herbal soups — made in Chennai for everyday kitchens. Quick to cook, true to traditional recipes.</p>
+      <div class="hero-cta fade-up d2">
+        <a href="shop.html" class="btn btn-primary">Shop the Harvest <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="about.html" class="btn btn-ghost">Our Story</a>
       </div>
-      <div id="heroCarouselControls" class="hero-carousel-controls absolute z-20 right-6 md:right-12 bottom-8 md:bottom-12 hidden">
-        <div class="flex items-center gap-3">
-          <button id="heroPrev" class="hero-carousel-btn" type="button" aria-label="Previous banner">
-            <span class="material-symbols-outlined">chevron_left</span>
-          </button>
-          <div id="heroDots" class="flex items-center gap-2" aria-label="Hero banner slides"></div>
-          <button id="heroNext" class="hero-carousel-btn" type="button" aria-label="Next banner">
-            <span class="material-symbols-outlined">chevron_right</span>
-          </button>
-        </div>
+      <div class="hero-trust fade-up d3">
+        <div><i data-ic="grain"></i>Heritage recipes</div>
+        <div><i data-ic="sprout"></i>Millets &amp; pulses</div>
+        <div><i data-ic="shield"></i>FSSAI licensed</div>
       </div>
-    </section>
+    </div>
 
-    <section class="py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-        <div>
-          <span class="section-kicker">Shop by need</span>
-          <h2 class="text-3xl md:text-4xl font-black text-primary mt-2">Shop by Category</h2>
-          <p class="text-on-surface-variant mt-2 max-w-2xl">Quick routes to daily staples, traditional podis, ready mixes, soups, and herbal wellness products.</p>
-        </div>
-        <a href="shop.html" class="inline-flex items-center gap-2 text-primary font-extrabold">View all categories <span class="material-symbols-outlined text-lg">arrow_forward</span></a>
+    <div class="hero-art fade-up d1">
+      <div class="hero-ring"><span></span></div>
+      <div class="hero-photo"><div data-img="heroSpread" data-w="1100" data-eager data-alt="South Indian breakfast spread with idli, dosa, vada and chutneys on banana leaf"></div></div>
+      <div class="hero-chip c1 float d2"><div data-img="idliPodi" data-w="360" data-alt="Idli coated in podi"></div></div>
+      <div class="hero-chip c2 float d3"><div data-img="soupGreen" data-w="320" data-alt="Herbal green soup"></div></div>
+      <div class="hero-pack float"><div data-pack></div></div>
+      <div class="hero-badge b1 float d3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Quick to cook</b><small>From pack to plate in minutes</small></div></div>
+      <div class="hero-badge b2 float d2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l8-8"/></svg></span><div><b>FSSAI licensed</b><small>Made in Chennai</small></div></div>
+      <svg class="stamp" viewBox="0 0 120 120"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" fill="#fbf6ea"/><text><textPath href="#circ">MADE IN CHENNAI • WHERE HERITAGE MEETS HEALTH • </textPath></text><path transform="translate(44 40) scale(.8)" fill="#1d3a2a" d="M20 34c-1 0-1-1-1-2V18c-5-1-8-5-8-10 5 0 8 3 9 7 1-4 4-7 9-7 0 5-3 9-8 10v14c0 1 0 2-1 2z"/></svg>
+    </div>
+  </div>
+
+  <!-- parallax field -->
+  <div class="field">
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none" data-speed=".08" style="bottom:20px"><path d="M0 120C200 60 420 140 720 90s520-10 720-40v150H0z" fill="#a9bf8e" opacity=".55"/></svg>
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none" data-speed=".04"><path d="M0 150C260 100 500 170 760 130s480-40 680-10v80H0z" fill="#4f7d3a" opacity=".55"/></svg>
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none"><path d="M0 175C300 150 600 195 900 170s400-20 540-10v40H0z" fill="#1d3a2a"/></svg>
+  </div>
+</section>
+
+<!-- ================= BAND ================= -->
+<div class="band"><div class="band-track">
+  <span>Millet Mixes</span><span>Idli Podis</span><span>Herbal Soups</span><span>Ready to Serve</span><span>Native Grains</span><span>Made in Chennai</span>
+  <span>Millet Mixes</span><span>Idli Podis</span><span>Herbal Soups</span><span>Ready to Serve</span><span>Native Grains</span><span>Made in Chennai</span>
+</div></div>
+
+<!-- ================= CATEGORIES ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Shop by Category</span><h2>Everything your <em class="hl">heritage pantry</em> needs</h2></div>
+      <a href="shop.html" class="link-arrow">View all categories →</a>
+    </div>
+    <div class="cats">
+      <a href="shop.html?category=readyToCookMixes" class="cat wide rv"><div data-img="dosaLeaf" data-w="1000" data-alt="Crispy dosa with chutney and sambar"></div><span class="cat-count" data-cat-count="readyToCookMixes">&nbsp;</span>
+        <div class="cat-body"><span class="cat-ic" data-ic="pot"></span><h3>Ready-to-Cook Millet Mixes</h3><p>Adai, dosa, pongal &amp; more — native millets and pulses, ready in minutes.</p><span class="cat-n">Explore collection →</span></div></a>
+      <a href="shop.html?category=idliPodi" class="cat rv" style="transition-delay:.08s"><div data-img="idliPodi" data-w="600" data-alt="Idli with podi"></div><span class="cat-count" data-cat-count="idliPodi">&nbsp;</span><div class="cat-body"><span class="cat-ic" data-ic="bowl"></span><h3>Idli Podis</h3><p>Traditional podis for idli, dosa &amp; hot rice.</p><span class="cat-n">Shop now →</span></div></a>
+      <a href="shop.html?category=instantSoup" class="cat rv" style="transition-delay:.16s"><div data-img="soupGreen" data-w="600" data-alt="Herbal soup"></div><span class="cat-count" data-cat-count="instantSoup">&nbsp;</span><div class="cat-body"><span class="cat-ic" data-ic="soup"></span><h3>Instant Soups</h3><p>Herb-rich bowls for busy evenings.</p><span class="cat-n">Shop now →</span></div></a>
+      <a href="shop.html?category=instant" class="cat rv"><div data-img="oatmeal" data-w="600" data-alt="Millet porridge bowl"></div><span class="cat-count" data-cat-count="instant">&nbsp;</span><div class="cat-body"><span class="cat-ic" data-ic="bolt"></span><h3>Instant Products</h3><p>Quick breakfast &amp; health-mix staples.</p><span class="cat-n">Shop now →</span></div></a>
+      <a href="shop.html?category=readytoserve" class="cat rv" style="transition-delay:.08s"><div data-img="thali" data-w="600" data-alt="Tamil vegetarian thali"></div><span class="cat-count" data-cat-count="readytoserve">&nbsp;</span><div class="cat-body"><span class="cat-ic" data-ic="plate"></span><h3>Ready to Serve</h3><p>Open, heat &amp; enjoy traditional favourites.</p><span class="cat-n">Shop now →</span></div></a>
+      <a href="shop.html?category=herbal" class="cat rv" style="transition-delay:.16s"><div data-img="chamomile" data-w="600" data-alt="Dried herbal flowers"></div><span class="cat-count" data-cat-count="herbal">&nbsp;</span><div class="cat-body"><span class="cat-ic" data-ic="leaf"></span><h3>Herbal Products</h3><p>Traditional herbs &amp; wellness powders.</p><span class="cat-n">Shop now →</span></div></a>
+      <a href="shop.html?category=combo" class="cat rv" style="transition-delay:.24s"><div data-img="jars" data-w="600" data-alt="Pantry jars of grains"></div><span class="cat-count" data-cat-count="combo">&nbsp;</span><div class="cat-body"><span class="cat-ic" data-ic="gift"></span><h3>Combo Offers</h3><p>Curated packs of our favourites.</p><span class="cat-n">Shop now →</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURED ================= -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Featured Products</span><h2>Kitchen favourites, <em class="hl">freshly packed</em></h2></div>
+      <div class="tabs" id="featTabs">
+        <button class="tab active" data-cat="all">Bestsellers</button>
+        <button class="tab" data-cat="readyToCookMixes">Mixes</button>
+        <button class="tab" data-cat="idliPodi">Podis</button>
+        <button class="tab" data-cat="instantSoup">Soups</button>
+        <button class="tab" data-cat="combo">Combos</button>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter" id="featuredCategories"></div>
-    </section>
+    </div>
+    <div class="grid-products" id="featured"></div>
+    <div class="center" style="margin-top:2.6rem"><a href="shop.html" class="btn btn-primary">View all products <span data-ic="arrow" style="display:contents"></span></a></div>
+  </div>
+</section>
 
-    <section class="py-stack-lg bg-surface-container-low">
-      <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div>
-            <h2 class="text-3xl md:text-4xl font-black text-primary mt-2">Featured Products</h2>
-          </div>
-          <a href="shop.html" class="inline-flex items-center gap-2 text-primary font-extrabold">Shop all <span class="material-symbols-outlined text-lg">arrow_forward</span></a>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter" id="bestSellers"></div>
+<!-- ================= PROMO ================= -->
+<section style="padding-top:0">
+  <div class="wrap promo">
+    <div class="promo-card promo-a rv l">
+      <div data-img="idliLeaf" data-w="1000" data-pos="80% 50%" data-alt="Idlis with chutneys and sambar on banana leaf"></div>
+      <span class="eyebrow">Combo Offer</span>
+      <h3 id="comboTitle">Combo packs</h3>
+      <p id="comboDesc">Curated packs of our favourite mixes and podis at one price.</p>
+      <div><a href="shop.html?category=combo" id="comboLink" class="btn btn-gold">Grab the combo</a></div>
+      <div class="off"><div id="comboPrice"><b>Combo</b>Packs</div></div>
+      
+    </div>
+    <div class="promo-card promo-b rv r">
+      <div data-img="soupGreen2" data-w="800" data-pos="70% 50%" data-alt="Green herbal soup"></div>
+      <span class="eyebrow">Instant Soups</span>
+      <h3>Herbal soups in 5 minutes</h3>
+      <p id="soupList">Herb-rich instant soups — warmth in every bowl.</p>
+      <div><a href="shop.html?category=instantSoup" class="btn btn-primary">Shop soups</a></div>
+      <svg class="bowl" viewBox="0 0 300 260"><ellipse cx="150" cy="120" rx="130" ry="34" fill="#1d3a2a"/><ellipse cx="150" cy="118" rx="116" ry="26" fill="#6d8f3a"/><circle cx="110" cy="114" r="6" fill="#a9bf8e"/><circle cx="160" cy="122" r="5" fill="#a9bf8e"/><circle cx="190" cy="110" r="4" fill="#fbf6ea"/><circle cx="130" cy="126" r="3" fill="#fbf6ea"/><path d="M20 120c0 70 60 110 130 110s130-40 130-110" fill="#fbf6ea"/><path d="M40 150c30 30 70 45 110 45s80-15 110-45" stroke="#e0a43a" stroke-width="6" fill="none" opacity=".6"/><path d="M110 70c-10-15 10-25 0-45M150 65c-10-15 10-25 0-45M190 70c-10-15 10-25 0-45" stroke="#fbf6ea" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section class="grain-bg" style="background:#fff">
+  <div class="wrap why">
+    <div class="why-visual rv s">
+      <div data-img="riceField" data-w="900" data-alt="Green paddy fields"></div>
+      <div class="ring r1"></div><div class="ring r2"></div>
+      <div class="orbit">
+        <span class="orb o1" data-ic="grain"></span><span class="orb o2" data-ic="leaf"></span>
+        <span class="orb o3" data-ic="shield"></span><span class="orb o4" data-ic="clock"></span>
       </div>
-    </section>
-
-    <section class="py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="freshArrivals">
-      <div class="fresh-arrivals-layout">
-        <div class="fresh-arrivals-sidebar">
-          <div class="commerce-card rounded-xl p-8 fresh-arrivals-panel">
-            <h2 class="text-3xl font-black text-primary mt-2">New Arrivals</h2>
-            <a href="shop.html" class="mt-6 inline-flex items-center gap-2 bg-primary text-white rounded-lg px-6 py-3 font-extrabold">Explore shop <span class="material-symbols-outlined text-lg">arrow_forward</span></a>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter fresh-arrivals-grid" id="offerProducts"></div>
+      <div class="center-photo"><div data-img="grains" data-w="500" data-alt="Native millet grains"></div></div>
+      <div class="stat"><b id="productTotal" data-count="0">0</b><small>Traditional products in our range</small></div>
+    </div>
+    <div>
+      <span class="eyebrow rv">Goodness You Can Trust</span>
+      <h2 class="rv" style="font-size:clamp(2rem,3.6vw,3.1rem);margin:.6rem 0 1rem">Why families choose <em class="hl">Ermunai</em></h2>
+      <p class="rv" style="color:var(--muted);max-width:52ch">We bring back the food our grandmothers trusted — made convenient for today's busy homes, without cutting corners on nutrition.</p>
+      <div class="features">
+        <div class="feat rv"><i data-ic="grain"></i><div><b>Heritage recipes</b><p>Time-tested South Indian formulations.</p></div></div>
+        <div class="feat rv" style="transition-delay:.08s"><i data-ic="sprout"></i><div><b>Native ingredients</b><p>Millets, pulses, spices &amp; traditional herbs.</p></div></div>
+        <div class="feat rv"><i data-ic="clock"></i><div><b>Quick to cook</b><p>From pack to plate in minutes.</p></div></div>
+        <div class="feat rv" style="transition-delay:.08s"><i data-ic="shield"></i><div><b>FSSAI licensed</b><p>Made in our licensed unit in Chennai.</p></div></div>
+        <div class="feat rv"><i data-ic="box"></i><div><b>Clear catalogue</b><p>Transparent pack sizes &amp; pricing.</p></div></div>
+        <div class="feat rv" style="transition-delay:.08s"><i data-ic="lock"></i><div><b>Easy checkout</b><p>Secure Razorpay payments &amp; order tracking.</p></div></div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section class="py-stack-lg bg-primary text-white overflow-hidden">
-      <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-[1.1fr_.9fr] gap-stack-md items-center">
-          <div>
-            <span class="text-primary-fixed font-black text-xs uppercase tracking-widest">Why Ermunai</span>
-            <h2 class="text-4xl md:text-[56px] font-black leading-[1.02] mt-4">Traditional food, made ready for modern homes.</h2>
-            <p class="text-white/80 mt-5 leading-8 max-w-2xl">Explore traditional ingredients and ready-to-cook mixes inspired by South Indian kitchens.</p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
-              <div class="border border-white/20 rounded-xl p-5 bg-white/10">
-                <span class="material-symbols-outlined text-primary-fixed">eco</span>
-                <h3 class="font-extrabold mt-3">Native ingredients</h3>
-                <p class="text-xs text-white/70 mt-2 leading-5">Millets, pulses, spices, and traditional blends.</p>
-              </div>
-              <div class="border border-white/20 rounded-xl p-5 bg-white/10">
-                <span class="material-symbols-outlined text-primary-fixed">inventory_2</span>
-                <h3 class="font-extrabold mt-3">Clear catalog</h3>
-                <p class="text-xs text-white/70 mt-2 leading-5">Check pack sizes, prices, and availability.</p>
-              </div>
-              <div class="border border-white/20 rounded-xl p-5 bg-white/10">
-                <span class="material-symbols-outlined text-primary-fixed">payments</span>
-                <h3 class="font-extrabold mt-3">Easy checkout</h3>
-                <p class="text-xs text-white/70 mt-2 leading-5">Cart, account dashboard, orders, and support.</p>
-              </div>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-4">
-            <img class="rounded-xl aspect-[4/5] object-cover shadow-2xl mt-10" loading="lazy" decoding="async" src="./images/heritage_millets.webp" alt="Millets">
-            <img class="rounded-xl aspect-[4/5] object-cover shadow-2xl" loading="lazy" decoding="async" src="./images/readytocook.jpg" alt="Ready to cook mixes">
-          </div>
-        </div>
-      </div>
-    </section>
+<!-- ================= PROCESS ================= -->
+<section class="process">
+  <div class="wrap center">
+    <div class="sec-head rv"><div><span class="eyebrow">From Farm to Kitchen</span><h2 style="margin-inline:auto">How every pack is made</h2></div></div>
+    <div class="steps">
+      <div class="step rv"><div class="step-ic"><span>01</span><div data-img="farmerHarvest" data-w="260" data-alt="Farmer harvesting in paddy field"></div></div><h4>Sourced native</h4><p>Native rice, millets, pulses &amp; herbs.</p></div>
+      <div class="step rv" style="transition-delay:.1s"><div class="step-ic"><span>02</span><div data-img="spiceSpoons" data-w="260" data-alt="Roasted spices"></div></div><h4>Cleaned &amp; roasted</h4><p>Cleaned, roasted and prepared to traditional recipes.</p></div>
+      <div class="step rv" style="transition-delay:.2s"><div class="step-ic"><span>03</span><div data-img="jars" data-w="260" data-alt="Freshly packed grains"></div></div><h4>Freshly packed</h4><p>Packed in our FSSAI-licensed Chennai unit with clear labelling.</p></div>
+      <div class="step rv" style="transition-delay:.3s"><div class="step-ic"><span>04</span><div data-img="heroSpread" data-w="260" data-alt="Breakfast at home"></div></div><h4>At your door</h4><p>Delivered across India in 3–7 business days.</p></div>
+    </div>
+  </div>
+</section>
 
-    <section class="py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-        <div>
-          <span class="section-kicker">Learn and cook</span>
-          <h2 class="text-3xl md:text-4xl font-black text-primary mt-2">Farm Stories & Recipes</h2>
-          <p class="text-on-surface-variant mt-2">Explore recipes and stories from Ermunai.</p>
-        </div>
-        <a href="blog.html" class="inline-flex items-center gap-2 text-primary font-extrabold">Read blog <span class="material-symbols-outlined text-lg">arrow_forward</span></a>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter" id="homeBlogCards"></div>
-    </section>
+<!-- ================= PARALLAX STORY BANNER ================= -->
+<section class="parallax-banner">
+  <div class="pb-photo" data-bg="farmerTN" data-w="1800" data-speed=".18"></div>
+  <div class="wrap pb-content rv" style="z-index:3">
+    <span class="eyebrow">Our Story</span>
+    <h2>Food as tradition, health &amp; a way of life.</h2>
+    <p>From our FSSAI-licensed kitchen in Chennai, we turn ancestral wisdom into ready-to-cook mixes of native rice, millets and herbs — quick to prepare, true to authentic nutrition.</p>
+    <a href="about.html" class="btn btn-gold">Read our story</a>
+  </div>
+</section>
 
-    <!-- <section class="py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-      <div class="rounded-xl bg-surface-container-highest border border-glass-stroke p-8 md:p-12 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 items-center">
-        <div>
-          <span class="section-kicker">Harvest notes</span>
-          <h2 id="newsletterTitle" class="text-3xl md:text-4xl font-black text-primary mt-2">Recipes and updates from Ermunai</h2>
-          <p id="newsletterText" class="text-on-surface-variant mt-3 max-w-xl">Join health-conscious families receiving seasonal product updates, farm notes, and recipe ideas.</p>
-        </div>
-        <form id="newsletterForm" class="grid sm:grid-cols-[minmax(0,1fr)_auto] gap-3 min-w-0 lg:min-w-[520px]">
-          <input id="newsletterEmail" class="h-14 rounded-lg border border-outline-variant bg-white px-5 text-sm font-semibold outline-none focus:border-primary focus:ring-4 focus:ring-primary/10" placeholder="Your email address" type="email" required>
-          <button class="h-14 rounded-lg bg-primary px-7 text-white font-extrabold hover:bg-primary-container active:scale-95 transition-all" type="submit">Subscribe</button>
-          <p id="newsletterStatus" class="sm:col-span-2 text-xs font-semibold text-primary hidden"></p>
-        </form>
-      </div>
-    </section> -->
-    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
-      <h2 class="text-3xl font-black text-primary mb-5">Frequently Asked Questions</h2>
-      <details class="commerce-card rounded-lg p-4 mb-3">
-        <summary class="font-bold cursor-pointer">What foods can I order online?</summary>
-        <p class="mt-2">Browse <a class="underline" href="shop.html">the shop</a> for millet mixes, traditional idli podis, instant soups, and ready-to-serve foods.</p>
-      </details>
-      <details class="commerce-card rounded-lg p-4">
-        <summary class="font-bold cursor-pointer">How do I check delivery times and charges?</summary>
-        <p class="mt-2">Delivery typically takes 3–7 business days depending on location. Enter your PIN code at checkout to see shipping charges, or read the <a class="underline" href="shipping-policy.html">shipping policy</a>.</p>
-      </details>
-    </section>
-  </main>
+<!-- ================= NEW ARRIVALS ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">New Arrivals</span><h2>Fresh additions to <em class="hl">your pantry</em></h2></div>
+      <a href="shop.html" class="link-arrow">Explore shop →</a>
+    </div>
+    <div class="grid-products" id="newArrivals"></div>
+  </div>
+</section>
 
-  <div id="siteFooter"></div>
+<!-- ================= RECIPES ================= -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Farm Stories &amp; Recipes</span><h2>Learn, cook &amp; <em class="hl">enjoy</em></h2></div>
+      <a href="blog.html" class="link-arrow">Read the blog →</a>
+    </div>
+    <div class="recipes" id="homeBlogs"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  </div>
+</section>
 
-  <script type="module">
-    import { trackStorefront } from "./js/storefront-analytics.js";
-    import { initializeApp } from "./js/supabase-compat.js";
-    import { getSupabase, collection, addDoc, getDocs, query, limit, orderBy, doc, getDoc } from "./js/supabase-compat.js";
-    import { getAuth, onAuthStateChanged, signOut } from "./js/supabase-compat.js";
-    import { blogCard, categoryCard, getMainProductImage, mountStorefrontHeader, productCard, readStorefrontCart, renderInto, mountStorefrontFooter, syncStorefrontAuth, writeStorefrontCart} from "./js/ermunai-components.js";
-    mountStorefrontHeader("siteHeader", { active: "home" });
-    mountStorefrontFooter("siteFooter");
-const app = initializeApp();
-    const db = getSupabase(app);
-    const auth = getAuth(app);
+<!-- ================= FAQ ================= -->
+<section id="faq" style="background:#fff">
+  <div class="wrap faq-wrap">
+    <div class="faq-side rv l">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions? We've got answers.</h2>
+      <p>Can't find what you're looking for? Our team is happy to help on WhatsApp.</p>
+      <a href="contact.html" class="btn btn-primary">Contact our team</a>
+    </div>
+    <div class="rv r">
+      <div class="faq open"><button>What can I order online?<i></i></button><div class="faq-a"><div><p>Millet mixes, idli podis, instant soups, ready-to-serve foods, herbal products and value combo packs — all available to order directly from our shop.</p></div></div></div>
+      <div class="faq"><button>How long does delivery take and what are the charges?<i></i></button><div class="faq-a"><div><p>Orders are typically delivered in 3–7 business days. Shipping charges depend on your PIN code and order weight and are shown at checkout before you pay.</p></div></div></div>
+      <div class="faq"><button>Which payment methods do you accept?<i></i></button><div class="faq-a"><div><p>We accept UPI, cards, net banking and wallets via Razorpay. You can review your full order before paying.</p></div></div></div>
+      <div class="faq"><button>Do you take bulk or corporate orders?<i></i></button><div class="faq-a"><div><p>Yes! Message us on WhatsApp or use the contact page and our team will share bulk pricing.</p></div></div></div>
+      <div class="faq"><button>Where can I see ingredients and allergens?<i></i></button><div class="faq-a"><div><p>Each product page lists its ingredients, preparation steps, storage, shelf life and allergen information where available. Contact us on WhatsApp for anything else.</p></div></div></div>
+    </div>
+  </div>
+</section>
 
-    const defaultHomepage = {
-      hero: {
-        eyebrow: "Where Heritage Meets Health",
-        title: "Traditional South Indian Food Online",
-        subtitle: "Traditional rice and millet mixes, podis, and soups made for everyday kitchens.",
-        image: "./images/banner2.webp",
-        primaryText: "Shop the Harvest",
-        primaryHref: "shop.html",
-        secondaryText: "Our Story",
-        secondaryHref: "about.html"
-      },
-      newsletter: {
-        title: "Recipes and updates from Ermunai",
-        text: "Join 5,000+ health-conscious families receiving weekly farm updates and exclusive harvest offers."
-      },
-      seo: {
-        title: "Traditional South Indian Food Online | Ermunai Organic Farm Foods",
-        description: "Shop traditional rice and millet mixes, idli podis, and soups from Ermunai Organic Farm Foods."
-      },
-      footer: {
-        address: "Manufacturing Unit: Plot No. 5, 1/328, Sabari Salai, Ayyappan Nagar, Madipakkam, Chennai - 600091.",
-        phone: "+91 98412 31996",
-        email: "info@ermunaiorganicfarmfoods.com"
-      }
-    };
-
-    let categories = [
-      { title: "Ready-to-Cook Mixes", tag: "11+ Varieties", image: "./images/readytocook.jpg", alt: "Ready to cook mixes", category: "readyToCookMixes" },
-      { title: "Instant Soup Mix", tag: "Comfort Bowls", image: "./images/soupmix.jpg", alt: "Instant soup mixes", category: "instantSoup" },
-      { title: "Idli Podi", tag: "Traditional", image: "./images/idlipodi.jpg", alt: "Idli podi", category: "idliPodi" },
-      { title: "Instant Products", tag: "Quick Meals", image: "./images/instant.webp", alt: "Instant products", category: "instant" },
-      { title: "Ready to Serve", tag: "Serve Fast", image: "./images/readytoserve.jpg", alt: "Ready to serve foods", category: "readytoserve" },
-      { title: "Herbal Products", tag: "Wellness", image: "./images/herbal.jpg", alt: "Herbal products", category: "herbal" }
-    ];
-    const requiredCategories = categories.map(item => ({ ...item }));
-
-    function resolvePublicImage(url) {
-      if (!url) return "";
-      if (/^https?:\/\//i.test(url) || url.startsWith("./")) return url;
-      if (url.startsWith("../Ermunai-User-Project/")) return url.replace("../Ermunai-User-Project/", "./");
-      return url;
-    }
-
-    function setText(id, value) {
-      const element = document.getElementById(id);
-      if (element && value) element.textContent = value;
-    }
-
-    function setLink(id, href, text) {
-      const link = document.getElementById(id);
-      if (!link) return;
-      if (href) link.href = href;
-      if (text) {
-        const icon = link.querySelector(".material-symbols-outlined");
-        link.textContent = text + " ";
-        if (icon) link.appendChild(icon);
-      }
-    }
-
-    let heroBannerTimer = null;
-    let heroBanners = [];
-    let heroBannerIndex = 0;
-    let heroFallback = defaultHomepage.hero;
-
-    function getHeroBannerImage(banner, fallbackHero = heroFallback) {
-      return resolvePublicImage(banner?.image || fallbackHero?.image || "");
-    }
-
-    function normalizeHeroBanner(banner, fallbackHero = heroFallback) {
-      const image = getHeroBannerImage(banner, fallbackHero);
-      if (!image) return null;
-      return {
-        eyebrow: banner?.eyebrow || fallbackHero.eyebrow,
-        title: banner?.title || fallbackHero.title,
-        subtitle: banner?.subtitle || fallbackHero.subtitle,
-        buttonHref: banner?.buttonHref || fallbackHero.primaryHref,
-        buttonText: banner?.buttonText || fallbackHero.primaryText,
-        image
-      };
-    }
-
-    function getActiveHeroBanners(settings = {}, fallbackHero = heroFallback) {
-      const uploadedBanners = Array.isArray(settings.banners)
-        ? settings.banners.filter(banner => banner && banner.active !== false)
-        : [];
-      const normalized = uploadedBanners
-        .map(banner => normalizeHeroBanner(banner, fallbackHero))
-        .filter(Boolean);
-      const firstSlide = normalizeHeroBanner(defaultHomepage.hero, defaultHomepage.hero);
-      const configuredSlide = normalizeHeroBanner(fallbackHero, fallbackHero);
-      if (configuredSlide) normalized.push(configuredSlide);
-      if (firstSlide) normalized.unshift(firstSlide);
-      const seenImages = new Set();
-      return normalized.filter(banner => {
-        if (seenImages.has(banner.image)) return false;
-        seenImages.add(banner.image);
-        return true;
-      });
-    }
-
-    function renderHeroDots() {
-      const dots = document.getElementById("heroDots");
-      if (!dots) return;
-      dots.innerHTML = heroBanners.map((_, index) => `
-        <button class="hero-carousel-dot ${index === heroBannerIndex ? "active" : ""}" type="button" aria-label="Show banner ${index + 1}" data-hero-index="${index}"></button>
-      `).join("");
-    }
-
-    function applyHeroBanner(banner, fallbackHero, animate = true) {
-      const heroImage = document.getElementById("heroImage");
-      setText("heroEyebrow", fallbackHero.eyebrow);
-      setText("heroTitle", fallbackHero.title);
-      setText("heroSubtitle", fallbackHero.subtitle);
-      setLink("primaryCta", banner.buttonHref || fallbackHero.primaryHref, banner.buttonText || fallbackHero.primaryText);
-      const image = getHeroBannerImage(banner, fallbackHero);
-      if (image && heroImage) {
-        if (animate) heroImage.classList.add("is-changing");
-        window.setTimeout(() => {
-          heroImage.style.backgroundImage = `url('${image}')`;
-          heroImage.classList.remove("is-changing");
-        }, animate ? 160 : 0);
-      }
-      renderHeroDots();
-    }
-
-    function showHeroBanner(index, fallbackHero, restart = true) {
-      if (!heroBanners.length) return;
-      heroBannerIndex = (index + heroBanners.length) % heroBanners.length;
-      applyHeroBanner(heroBanners[heroBannerIndex], fallbackHero);
-      if (restart) startHeroCarousel(fallbackHero);
-    }
-
-    function preloadNextHeroBanner() {
-      if (heroBanners.length <= 1) return;
-      const nextBanner = heroBanners[(heroBannerIndex + 1) % heroBanners.length];
-      const nextImage = getHeroBannerImage(nextBanner, heroFallback);
-      if (!nextImage) return;
-      const img = new Image();
-      img.src = nextImage;
-    }
-
-    function startHeroCarousel(fallbackHero, delay = 3500) {
-      if (heroBannerTimer) window.clearTimeout(heroBannerTimer);
-      if (heroBanners.length <= 1) return;
-      if (delay === 3500) preloadNextHeroBanner();
-      heroBannerTimer = window.setTimeout(() => {
-        showHeroBanner(heroBannerIndex + 1, fallbackHero, false);
-        startHeroCarousel(fallbackHero);
-      }, delay);
-    }
-
-    async function loadStorageHeroBanners() {
-      try {
-        const { data, error } = await db.storage
-          .from("ermunai-product-images")
-          .list("banners", {
-            limit: 30,
-            sortBy: { column: "created_at", order: "desc" }
-          });
-        if (error) throw error;
-        return (data || [])
-          .filter(item => item && item.name && !item.name.endsWith("/"))
-          .map(item => {
-            const path = `banners/${item.name}`;
-            const { data: publicData } = db.storage.from("ermunai-product-images").getPublicUrl(path);
-            return { image: publicData?.publicUrl || "", active: true };
-          })
-          .filter(banner => banner.image);
-      } catch (error) {
-        console.warn("Homepage storage banners unavailable:", error);
-        return [];
-      }
-    }
-
-    function applyHomepageSettings(settings = {}) {
-      const data = {
-        ...defaultHomepage,
-        ...settings,
-        hero: { ...defaultHomepage.hero, ...(settings.hero || {}), eyebrow: defaultHomepage.hero.eyebrow, title: defaultHomepage.hero.title, subtitle: defaultHomepage.hero.subtitle },
-        newsletter: { ...defaultHomepage.newsletter, ...(settings.newsletter || {}) },
-        seo: defaultHomepage.seo
-      };
-      heroFallback = data.hero;
-
-      setText("heroEyebrow", data.hero.eyebrow);
-      setText("heroTitle", data.hero.title);
-      setText("heroSubtitle", data.hero.subtitle);
-      setText("newsletterTitle", data.newsletter.title);
-      setText("newsletterText", data.newsletter.text);
-      setLink("primaryCta", data.hero.primaryHref, data.hero.primaryText);
-      setLink("secondaryCta", data.hero.secondaryHref, data.hero.secondaryText);
-
-      if (heroBannerTimer) window.clearTimeout(heroBannerTimer);
-      heroBanners = getActiveHeroBanners(settings, data.hero);
-      window.debugHeroBanners = heroBanners;
-      console.info(`Homepage hero banners loaded: ${heroBanners.length}`, heroBanners.map(banner => banner.image));
-      const controls = document.getElementById("heroCarouselControls");
-      controls?.classList.toggle("hidden", heroBanners.length <= 1);
-      if (heroBanners.length) {
-        heroBannerIndex = 0;
-        renderHeroDots();
-        startHeroCarousel(data.hero, 8000);
-      } else {
-        renderHeroDots();
-      }
-
-      if (Array.isArray(settings.categories) && settings.categories.length) {
-        const savedCategories = settings.categories.map(item => ({ ...item, image: resolvePublicImage(item.image) }));
-        const savedKeys = new Set(savedCategories.map(item => item.category).filter(Boolean));
-        categories = [
-          ...savedCategories,
-          ...requiredCategories
-            .filter(item => !savedKeys.has(item.category))
-            .map(item => ({ ...item, image: resolvePublicImage(item.image) }))
-        ];
-      }
-      if (!window.storefrontSeo?.managed && data.seo.title) document.title = data.seo.title;
-      const metaDescription = document.querySelector('meta[name="description"]');
-      if (!window.storefrontSeo?.managed && metaDescription && data.seo.description) metaDescription.content = data.seo.description;
-
-      const footer = { ...defaultHomepage.footer, ...(settings.footer || {}) };
-      if (footer.address) setText("footerAddress", footer.address);
-      if (footer.phone) setText("footerPhone", footer.phone);
-      if (footer.email) setText("footerEmail", footer.email);
-    }
-
-    document.getElementById("heroPrev")?.addEventListener("click", () => showHeroBanner(heroBannerIndex - 1, heroFallback));
-    document.getElementById("heroNext")?.addEventListener("click", () => showHeroBanner(heroBannerIndex + 1, heroFallback));
-    document.getElementById("heroDots")?.addEventListener("click", event => {
-      const button = event.target.closest("[data-hero-index]");
-      if (!button) return;
-      showHeroBanner(Number(button.dataset.heroIndex), heroFallback);
-    });
-    document.querySelector(".home-hero")?.addEventListener("mouseenter", () => {
-      if (heroBannerTimer) window.clearTimeout(heroBannerTimer);
-    });
-    document.querySelector(".home-hero")?.addEventListener("mouseleave", () => {
-      if (heroBanners.length > 1) startHeroCarousel(heroFallback);
-    });
-
-    async function loadHomepageBlogs() {
-      const target = document.getElementById("homeBlogCards");
-      try {
-        const snap = await getDocs(query(collection(db, "blogs"), orderBy("updatedAt", "desc"), limit(12)));
-        const blogs = snap.docs
-          .map(item => ({ id: item.id, ...item.data() }))
-          .filter(blog => (blog.status || "published") === "published")
-          .slice(0, 3);
-        if (!blogs.length) {
-          target.innerHTML = `<div class="md:col-span-3 glass-card rounded-xl p-8 text-center border border-glass-stroke bg-white/80">
-            <h3 class="text-xl font-extrabold text-primary">No blog stories yet</h3>
-            <p class="text-sm text-on-surface-variant mt-3">Check back for recipes and stories.</p>
-          </div>`;
-          return;
-        }
-        renderInto(target, blogs, blogCard);
-      } catch (error) {
-        console.warn("Homepage blogs unavailable:", error);
-        target.innerHTML = `<div class="md:col-span-3 glass-card rounded-xl p-8 text-center border border-glass-stroke bg-white/80">
-          <h3 class="text-xl font-extrabold text-primary">Blog stories coming soon</h3>
-          <p class="text-sm text-on-surface-variant mt-3">Check back after the admin team publishes new farm stories.</p>
-        </div>`;
-      }
-    }
-
-    async function loadHomepageSettings() {
-      let settings = {};
-      try {
-        const snap = await getDoc(doc(db, "settings", "homepage"));
-        settings = snap.exists() ? (snap.data() || {}) : {};
-      } catch (error) {
-        console.warn("Homepage settings unavailable, using defaults:", error);
-      }
-      if (!Array.isArray(settings.banners) || settings.banners.filter(banner => banner?.image).length === 0) {
-        const storageBanners = await loadStorageHeroBanners();
-        if (storageBanners.length) settings = { ...settings, banners: storageBanners };
-      }
-      applyHomepageSettings(settings);
-      renderInto("featuredCategories", categories, categoryCard);
-      await loadHomepageBlogs();
-    }
-
-    function updateCartCount(user) {
-      const cart = readStorefrontCart(user);
-      const cartCount = document.getElementById("cartCount");
-      if (cartCount) cartCount.textContent = cart.reduce((sum, item) => sum + Number(item.qty || 1), 0);
-    }
-
-    function normalizeProduct(product) {
-      return {
-        ...product,
-        price: Number(product.price ?? product.amount ?? 0),
-        amount: Number(product.amount ?? product.price ?? 0),
-        discount: Number(product.discount || 0),
-        stock: Number(product.stock ?? 0),
-        categoryLabel: product.categoryLabel || product.category || "Product",
-        tag: product.tag || (product.featured ? "Featured" : product.offer ? "Offer" : "Product")
-      };
-    }
-
-    async function loadProducts() {
-      try {
-        const snap = await getDocs(collection(db, "products"));
-        const products = snap.docs
-          .map(doc => normalizeProduct({ id: doc.id, ...doc.data() }))
-          .filter(product => !product.disabled);
-        products.sort((a, b) => {
-          const bTime = Date.parse(b.createdAt || b.updatedAt || "") || 0;
-          const aTime = Date.parse(a.createdAt || a.updatedAt || "") || 0;
-          return bTime - aTime;
-        });
-        window.homeProducts = products;
-
-        if (!products.length) {
-          const emptyState = `<div class="sm:col-span-2 lg:col-span-4 glass-card rounded-xl p-8 text-center border border-glass-stroke bg-white/80">
-            <h3 class="text-xl font-extrabold text-primary">No products available</h3>
-          </div>`;
-          document.getElementById("bestSellers").innerHTML = emptyState;
-          document.getElementById("offerProducts").innerHTML = emptyState;
-          return;
-        }
-        
-        document.getElementById("crawlableStorefront")?.remove();
-        const featured = products.filter(product => product.featured || product.tag === "Best Seller");
-        const otherProducts = products.filter(product => !featured.includes(product));
-        const featuredProducts = [...featured, ...otherProducts].slice(0, 4);
-        const freshArrivalsList = products.slice(0, 2);
-        renderInto("bestSellers", featuredProducts, product => productCard(product, { addAction: `addHomeProductToCart('${product.id}')` }));
-        renderInto("offerProducts", freshArrivalsList, product => productCard(product, { addAction: `addHomeProductToCart('${product.id}')` }));
-      } catch (error) {
-        console.warn("Homepage products unavailable:", error);
-        window.homeProducts = [];
-        const unavailableState = `<div class="sm:col-span-2 lg:col-span-4 glass-card rounded-xl p-8 text-center border border-glass-stroke bg-white/80">
-          <h3 class="text-xl font-extrabold text-primary">Products unavailable</h3>
-          <p class="text-sm text-on-surface-variant mt-3">Please try again later.</p>
-        </div>`;
-        document.getElementById("bestSellers").innerHTML = unavailableState;
-        document.getElementById("offerProducts").innerHTML = unavailableState;
-      }
-    }
-
-    window.addHomeProductToCart = (id) => {
-      const user = auth.currentUser;
-      const product = (window.homeProducts || []).find(item => item.id === id);
-      if (!product || product.stock <= 0) return;
-      const cart = readStorefrontCart(user);
-      const existing = cart.find(item => item.id === id);
-      if (existing) {
-        existing.qty = Number(existing.qty || 1) + 1;
-      } else {
-        cart.push({
-          id: product.id,
-          name: product.name,
-          price: product.price || product.amount || 0,
-          image: getMainProductImage(product),
-          qty: 1,
-          quantityValue: product.quantityValue,
-          quantityType: product.quantityType,
-          category: product.categoryLabel || product.category || ""
-        });
-      }
-      writeStorefrontCart(user, cart);
-      void trackStorefront("add_to_cart", [{ ...product, qty: 1 }], { value: Number(product.price) || 0 });
-      updateCartCount(user);
-    };
-
-    window.openQuickView = (id) => {
-      window.location.href = `product.html?id=${encodeURIComponent(id)}`;
-    };
-
-    const homeSearchInput = document.getElementById("homeSearchInput");
-    const homeSearchButton = document.getElementById("homeSearchButton");
-    function goToShopSearch() {
-      const value = homeSearchInput?.value.trim();
-      window.location.href = value ? `shop.html?search=${encodeURIComponent(value)}` : "shop.html";
-    }
-    homeSearchButton?.addEventListener("click", event => {
-      event.preventDefault();
-      goToShopSearch();
-    });
-    homeSearchInput?.addEventListener("keydown", event => {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        goToShopSearch();
-      }
-    });
-
-    // Newsletter sign up
-    const newsletterForm = document.getElementById("newsletterForm");
-    const newsletterEmail = document.getElementById("newsletterEmail");
-    const newsletterStatus = document.getElementById("newsletterStatus");
-
-    newsletterForm?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const emailVal = newsletterEmail?.value.trim();
-      if (!emailVal) return;
-      try {
-        await addDoc(collection(db, "newsletter"), {
-          email: emailVal,
-          subscribedAt: new Date().toISOString()
-        });
-        if (newsletterStatus) {
-          newsletterStatus.textContent = "Thank you for subscribing!";
-          newsletterStatus.classList.remove("hidden", "text-error");
-          newsletterStatus.classList.add("text-primary");
-        }
-        newsletterForm.reset();
-      } catch (err) {
-        console.error("Newsletter error:", err);
-        if (newsletterStatus) {
-          newsletterStatus.textContent = "Something went wrong. Please try again.";
-          newsletterStatus.classList.remove("hidden", "text-primary");
-          newsletterStatus.classList.add("text-error");
-        }
-      }
-    });
-
-    loadHomepageSettings();
-    loadProducts();
-
-    // Track user Auth state
-    onAuthStateChanged(auth, user => {
-      syncStorefrontAuth(user);
-      updateCartCount(user);
-    });
-
-    document.getElementById("logoutBtn")?.addEventListener("click", async () => {
-      await signOut(auth);
-      window.location.reload();
-    });
-  </script>
+<!-- ================= NEWSLETTER ================= -->
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="cta-box rv s">
+      <div class="cta-photo"><div data-img="idliCoffee" data-w="600" data-alt="Idli with coffee"></div></div>
+      
+      <div><h2>Join the Ermunai family</h2><p>Get recipes, new launches and seasonal offers by email. No spam, ever.</p></div>
+      <form class="subscribe" id="newsletterForm"><input type="email" name="email" required placeholder="Your email address" aria-label="Email"><button class="btn btn-primary">Subscribe</button></form>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="./js/site.js?v=20261212"></script>
 </body>
 </html>

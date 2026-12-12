@@ -4,99 +4,61 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ermunai Admin - Control Center</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="admin-theme.css">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { display: flex; min-height: 100vh; overflow-x: hidden; }
-    a { color: inherit; text-decoration: none; }
-    .sidebar { width: 250px; display: flex; flex-direction: column; align-items: center; padding: 2rem 1rem; }
-    .sidebar h2 { margin-bottom: 2rem; font-size: 1.25rem; }
-    .nav { list-style: none; width: 100%; }
-    .nav li + li { margin-top: 1rem; }
-    .nav a { display: block; padding: .75rem 1rem; border-radius: var(--admin-radius); }
-    .main { flex: 1; min-width: 0; }
-    header { padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .content { padding: 1.5rem; }
-    .tabs { display: flex; gap: .5rem; overflow-x: auto; margin-bottom: 1rem; }
-    .tab { flex: 0 0 auto; min-height: 42px; border: 1px solid var(--admin-line); background: var(--admin-paper); color: var(--admin-green); border-radius: var(--admin-radius); padding: 0 1rem; font-weight: 900; cursor: pointer; }
-    .tab.active { background: var(--admin-green); color: #fff; }
-    .module { display: none; }
-    .module.active { display: block; }
-    .card { padding: 1rem; margin-bottom: 1rem; }
-    .section-title { color: var(--admin-green); font-size: 1.2rem; font-weight: 900; margin-bottom: 1rem; }
-    .toolbar { display: grid; grid-template-columns: minmax(220px, 1fr) auto auto auto; gap: .75rem; margin-bottom: 1rem; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-    .wide { grid-column: 1 / -1; }
-    label { display: grid; gap: .35rem; font-weight: 800; color: var(--admin-earth); }
-    input, textarea, select { width: 100%; min-height: 42px; padding: .55rem .7rem; }
-    textarea { min-height: 90px; resize: vertical; }
-    .primary-btn, .ghost-btn, .danger-btn { min-height: 42px; border-radius: var(--admin-radius); padding: 0 1rem; font-weight: 900; cursor: pointer; }
-    .primary-btn { background: var(--admin-green); color: #fff; border: 0; }
-    .ghost-btn { background: var(--admin-paper); color: var(--admin-green); border: 1px solid var(--admin-line); }
-    .danger-btn { background: #ba1a1a; color: #fff; border: 0; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 820px; }
-    th, td { padding: .8rem; border-bottom: 1px solid var(--admin-line); text-align: left; vertical-align: top; }
-    th { background: var(--admin-green); color: #fff; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
-    .row-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
-    .status-line { min-height: 24px; color: var(--admin-green); font-weight: 900; margin-top: .75rem; }
-    .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-    .metric h3 { color: var(--admin-green); font-size: 1.8rem; }
-    .menu-toggle, .sidebar-backdrop { display: none; }
-    @media (max-width: 980px) {
-      body { display: block; }
-      .toolbar, .form-grid, .metric-grid { grid-template-columns: 1fr; }
-      .wide { grid-column: auto; }
-      .sidebar { position: fixed; inset: 0 auto 0 0; width: min(82vw, 290px); transform: translateX(-105%); transition: transform .25s; z-index: 1000; }
-      .sidebar.open { transform: translateX(0); }
-      .sidebar-backdrop.show { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 900; }
-      .menu-toggle { display: inline-flex; min-height: 42px; border: 0; padding: 0 1rem; border-radius: var(--admin-radius); background: var(--admin-green); color: #fff; font-weight: 900; }
-      header, .content { padding: 1rem; }
-    }
-  </style>
 </head>
-<body>
+<body class="admin-app">
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-  <aside class="sidebar" id="sidebar">
-    <div class="admin-brand">
-      <div class="admin-brand-icon"><span class="material-symbols-outlined">eco</span></div>
+  <aside class="sidebar" id="sidebar" aria-label="Admin navigation">
+    <a class="admin-brand" href="admin-dashboard.html">
+      <img src="logo.jpg" alt="Ermunai" width="40" height="40">
       <div>
-        <span class="admin-brand-title">Admin Portal</span>
-        <span class="admin-brand-subtitle">Ermunai Organic</span>
+        <span class="admin-brand-title">Ermunai Admin</span>
+        <span class="admin-brand-subtitle">Organic Farm Foods</span>
       </div>
-    </div>
+    </a>
     <ul class="nav">
-      <li><a href="admin-dashboard.html"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a></li>
-      <li><a href="dashboard-product-page.html"><span class="material-symbols-outlined">inventory_2</span><span>Product Manager</span></a></li>
-      <li><a href="dashboard-order-page.html"><span class="material-symbols-outlined">shopping_bag</span><span>Order Manager</span></a></li>
-      <li><a href="site-control.html"><span class="material-symbols-outlined">tune</span><span>Site Control</span></a></li>
-      <li><a class="active" href="control-center.html"><span class="material-symbols-outlined">admin_panel_settings</span><span>Control Center</span></a></li>
-      <li><a href="daashboard-setting.html"><span class="material-symbols-outlined">settings</span><span>Settings & CMS</span></a></li>
+      <li class="nav-label">Overview</li>
+      <li><a href="admin-dashboard.html"><span class="material-symbols-outlined">space_dashboard</span><span>Dashboard</span></a></li>
+      <li class="nav-label">Store</li>
+      <li><a href="dashboard-product-page.html"><span class="material-symbols-outlined">inventory_2</span><span>Products</span></a></li>
+      <li><a href="dashboard-order-page.html"><span class="material-symbols-outlined">receipt_long</span><span>Orders</span></a></li>
+      <li class="nav-label">Website</li>
+      <li><a href="site-control.html"><span class="material-symbols-outlined">web</span><span>Site Control</span></a></li>
+      <li><a href="daashboard-setting.html"><span class="material-symbols-outlined">settings</span><span>Settings</span></a></li>
+      <li class="nav-label">Business</li>
+      <li><a href="control-center.html" class="active" aria-current="page"><span class="material-symbols-outlined">insights</span><span>Control Center</span></a></li>
     </ul>
     <div class="sidebar-spacer"></div>
     <div class="sidebar-footer">
       <div class="sidebar-user">
-        <strong>Role: Super Admin</strong>
-        <span>ermunaiorganicfarm@gmail.com</span>
+        <span class="avatar" id="adminUserAvatar">A</span>
+        <div>
+          <strong id="adminUserRole">Administrator</strong>
+          <span id="adminUserEmail">Signed in</span>
+        </div>
       </div>
       <button class="sidebar-logout" id="logoutBtn" type="button">
         <span class="material-symbols-outlined">logout</span>
-        <span>Logout</span>
+        <span>Sign out</span>
       </button>
     </div>
   </aside>
 
   <main class="main">
-    <header>
-      <button class="menu-toggle" id="menuToggle" type="button">Menu</button>
-      <div>
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+      <div class="topbar-title">
         <h1>Control Center</h1>
-        <p style="color:var(--admin-muted);font-weight:700;">Manage reports, customers, support, and exports.</p>
+        <p>Reports, customers, support tickets and exports.</p>
       </div>
-      <button class="ghost-btn admin-header-logout" type="button">Logout</button>
+      <div class="topbar-actions">
+        <a class="icon-link" href="https://ermunaiorganicfarmfoods.com" target="_blank" rel="noopener" title="View store">
+          <span class="material-symbols-outlined">storefront</span><span class="label-md">View store</span>
+        </a>
+        <button class="ghost-btn admin-header-logout" type="button" title="Sign out"><span class="material-symbols-outlined">logout</span><span class="label-md">Sign out</span></button>
+      </div>
     </header>
 
     <div class="content">
@@ -335,5 +297,6 @@ const app = initializeApp();
       }
     });
   </script>
+  <script type="module" src="admin-shell.js"></script>
 </body>
 </html>

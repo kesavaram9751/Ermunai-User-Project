@@ -7,34 +7,10 @@
   <title>My Account | Ermunai Organic Farm Foods</title>
   <meta content="Manage your orders, wishlist, addresses, and support tickets." name="description"/>
   <link rel="icon" href="./images/logo.jpg" sizes="32x32" type="image/png">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            primary: "#0d631b",
-            "primary-container": "#2e7d32",
-            "secondary-container": "#91f78e",
-            "success-leaf": "#43A047",
-            surface: "#fbf9f3",
-            "surface-container": "#f0eee8",
-            "surface-container-low": "#f5f3ee",
-            "on-surface": "#1b1c19",
-            "on-surface-variant": "#40493d",
-            "outline-variant": "#bfcaba",
-            "earth-dark": "#4E342E",
-            "glass-stroke": "rgba(46, 125, 50, 0.12)",
-            error: "#ba1a1a"
-          },
-          fontFamily: { sans: ["Plus Jakarta Sans", "system-ui", "sans-serif"] }
-        }
-      }
-    }
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400..500,0..1&amp;icon_names=arrow_back,arrow_forward,call,check_circle,chevron_left,chevron_right,close,compare_arrows,currency_rupee,download,eco,error_outline,favorite,gavel,grass,home,inventory_2,local_shipping,location_on,lock,logout,mail,package_2,payments,person_add,receipt_long,restaurant,search,send,shield_person,shopping_bag,soup_kitchen,spa,star,support_agent,track_changes,tune,verified,visibility&amp;display=block" rel="stylesheet"/>
+<link rel="preconnect" href="https://svbsrgxqgzuibrrsywix.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <style>
     body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
     .glass-nav {
@@ -47,37 +23,40 @@
       vertical-align: middle;
     }
     .nav-active {
-      background: linear-gradient(135deg, #91f78e 0%, #78dc77 100%);
-      color: #005313;
+      background: #2d5a27;
+      color: #fff;
       font-weight: 700;
-      box-shadow: 0 2px 8px rgba(13, 99, 27, 0.12);
+      box-shadow: 0 10px 22px -12px rgba(45, 90, 39, .7);
     }
     .stat-card {
       background: rgba(255, 255, 255, 0.85);
       border: 1px solid rgba(46, 125, 50, 0.1);
       backdrop-filter: blur(8px);
     }
-    .panel-card {
-      background: #fff;
-      border: 1px solid rgba(46, 125, 50, 0.1);
-      box-shadow: 0 4px 24px rgba(13, 99, 27, 0.06);
-    }
+    .panel-card { background: #fff; border: 1px solid #e7e2d5; border-radius: 20px !important; }
     .hero-gradient {
-      background: linear-gradient(135deg, #0d631b 0%, #2e7d32 55%, #43A047 100%);
+      background: radial-gradient(40rem 20rem at 100% 0%, rgba(233,198,171,.18), transparent 60%), linear-gradient(135deg, #1c3b1d 0%, #2d5a27 100%);
     }
     @keyframes pulse-soft {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.5; }
     }
-    .skeleton { animation: pulse-soft 1.5s ease-in-out infinite; background: #eae8e2; border-radius: 0.5rem; }
+    .skeleton { animation: pulse-soft 1.5s ease-in-out infinite; background: #ebe6da; border-radius: 0.5rem; }
     .toast-enter { animation: slideUp 0.3s ease; }
     @keyframes slideUp {
       from { transform: translateY(100%); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
   </style>
+  <link rel="stylesheet" href="./css/ermunai-theme.css?v=20261211">
+  <link rel="stylesheet" href="./css/storefront.css?v=20261211">
+  <link rel="preconnect" href="https://svbsrgxqgzuibrrsywix.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/site.css?v=20261213">
+  <style>.legacy-dash section{padding:0}.legacy-dash .hero-gradient{padding-top:3rem;padding-bottom:3rem}.legacy-dash #dashboardLoader,.legacy-dash #authGate{top:0}</style>
 </head>
-<body class="bg-surface text-on-surface antialiased min-h-screen">
+<body class="legacy-dash bg-surface text-on-surface antialiased min-h-screen" data-page="account" data-nav="none">
 
   <!-- Loading screen -->
   <div id="dashboardLoader" class="fixed inset-0 z-[100] bg-surface flex flex-col items-center justify-center gap-4">
@@ -96,28 +75,27 @@
       <div class="w-16 h-16 mx-auto rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
         <span class="material-symbols-outlined text-4xl">lock</span>
       </div>
-      <h1 class="text-2xl font-extrabold text-primary">Sign in to continue</h1>
+      <h1 class="text-3xl text-on-surface">Sign in to continue</h1>
       <p class="text-sm text-on-surface-variant">Access your orders, wishlist, addresses, and support tickets.</p>
       <div class="flex flex-col sm:flex-row gap-3 justify-center">
-        <a href="login.html?redirect=purchase.html" class="bg-primary text-white font-bold px-6 py-3 rounded-xl hover:opacity-90 transition-all text-sm">Sign In</a>
-        <a href="signup.html" class="border border-outline-variant text-primary font-bold px-6 py-3 rounded-xl hover:bg-surface-container transition-all text-sm">Create Account</a>
+        <a href="login.html?redirect=purchase.html" class="eo-btn">Sign In</a>
+        <a href="signup.html" class="eo-btn-outline">Create Account</a>
       </div>
     </div>
   </div>
 
   <!-- Main dashboard -->
   <div id="dashboardApp" class="hidden">
-    <div id="siteHeader"></div>
 
     <!-- Hero strip -->
-    <section class="hero-gradient pt-24 pb-8 px-5 md:px-10">
-      <div class="max-w-6xl mx-auto">
+    <section class="hero-gradient pt-12 pb-12 px-5 md:px-10">
+      <div class="max-w-container-max mx-auto">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="flex items-center gap-4">
-            <div id="heroAvatar" class="w-16 h-16 rounded-2xl bg-white/20 text-white font-extrabold text-xl flex items-center justify-center border-2 border-white/30 backdrop-blur-sm">--</div>
+            <div id="heroAvatar" class="w-16 h-16 rounded-full bg-white/20 text-white font-extrabold text-xl flex items-center justify-center border-2 border-white/30 backdrop-blur-sm">--</div>
             <div>
               <p class="text-white/70 text-xs font-bold uppercase tracking-widest">Welcome back</p>
-              <h1 id="heroName" class="text-2xl md:text-3xl font-extrabold text-white">Guest</h1>
+              <h1 id="heroName" class="text-3xl md:text-[40px] leading-tight !text-white">Guest</h1>
               <p id="heroEmail" class="text-white/80 text-sm mt-0.5"></p>
             </div>
           </div>
@@ -134,30 +112,33 @@
       </div>
     </section>
 
-    <div class="max-w-6xl mx-auto px-5 md:px-10 py-8">
+    <div class="max-w-container-max mx-auto px-5 md:px-10 py-12">
       <div class="flex flex-col lg:flex-row gap-8">
 
         <!-- Sidebar nav -->
-        <aside class="lg:w-56 flex-shrink-0">
-          <nav class="flex lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0 lg:sticky lg:top-24">
-            <button class="tab-btn nav-active flex items-center gap-2.5 px-4 py-3 rounded-xl text-sm font-semibold whitespace-nowrap transition-all" data-panel="orders" data-title="My Orders">
+        <aside class="lg:w-60 flex-shrink-0">
+          <nav class="flex lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0 lg:sticky lg:top-28 lg:bg-white lg:border lg:border-outline-variant lg:rounded-[20px] lg:p-3">
+            <button class="tab-btn nav-active flex items-center gap-2.5 px-4 py-3 rounded-full text-sm font-semibold whitespace-nowrap transition-all" data-panel="orders" data-title="My Orders">
               <span class="material-symbols-outlined text-lg">receipt_long</span> Orders
             </button>
-            <button class="tab-btn flex items-center gap-2.5 px-4 py-3 rounded-xl text-sm font-semibold text-on-surface-variant hover:bg-surface-container whitespace-nowrap transition-all" data-panel="wishlist" data-title="My Wishlist">
+            <button class="tab-btn flex items-center gap-2.5 px-4 py-3 rounded-full text-sm font-semibold text-on-surface-variant hover:bg-surface-container whitespace-nowrap transition-all" data-panel="wishlist" data-title="My Wishlist">
               <span class="material-symbols-outlined text-lg">favorite</span> Wishlist
             </button>
-            <button class="tab-btn flex items-center gap-2.5 px-4 py-3 rounded-xl text-sm font-semibold text-on-surface-variant hover:bg-surface-container whitespace-nowrap transition-all" data-panel="addresses" data-title="My Address">
+            <button class="tab-btn flex items-center gap-2.5 px-4 py-3 rounded-full text-sm font-semibold text-on-surface-variant hover:bg-surface-container whitespace-nowrap transition-all" data-panel="addresses" data-title="My Address">
               <span class="material-symbols-outlined text-lg">location_on</span> Address
             </button>
-            <button class="tab-btn flex items-center gap-2.5 px-4 py-3 rounded-xl text-sm font-semibold text-on-surface-variant hover:bg-surface-container whitespace-nowrap transition-all" data-panel="support" data-title="Support">
+            <button class="tab-btn flex items-center gap-2.5 px-4 py-3 rounded-full text-sm font-semibold text-on-surface-variant hover:bg-surface-container whitespace-nowrap transition-all" data-panel="support" data-title="Support">
               <span class="material-symbols-outlined text-lg">support_agent</span> Support
+            </button>
+            <button id="logoutBtn" type="button" class="flex items-center gap-2.5 px-4 py-3 rounded-full text-sm font-semibold text-error hover:bg-surface-container whitespace-nowrap transition-all">
+              <span class="material-symbols-outlined text-lg">logout</span> Sign out
             </button>
           </nav>
         </aside>
 
         <!-- Content panels -->
         <main class="flex-1 min-w-0">
-          <h2 id="panelTitle" class="text-xl font-extrabold text-on-surface mb-6">My Orders</h2>
+          <h2 id="panelTitle" class="text-3xl text-on-surface mb-6">My Orders</h2>
 
           <!-- Orders -->
           <section id="ordersPanel" class="tab-panel">
@@ -177,29 +158,29 @@
           <!-- Address -->
           <section id="addressesPanel" class="tab-panel hidden">
             <div class="panel-card rounded-2xl p-6 md:p-8 max-w-xl">
-              <h3 class="font-bold text-primary text-lg mb-1 flex items-center gap-2">
+              <h3 class="text-2xl text-on-surface mb-1 flex items-center gap-2">
                 <span class="material-symbols-outlined">home</span> Shipping Address
               </h3>
               <p class="text-xs text-on-surface-variant mb-6">Used for faster checkout on your next order.</p>
               <form id="addressForm" class="space-y-4">
                 <div>
-                  <label class="block text-xs font-bold text-primary uppercase tracking-wider mb-1">Full Name</label>
-                  <input id="addrName" class="w-full px-4 py-2.5 border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary/20 text-sm" type="text" placeholder="Your name"/>
+                  <label class="eo-label">Full Name</label>
+                  <input id="addrName" class="eo-input" type="text" placeholder="Your name"/>
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-primary uppercase tracking-wider mb-1">Phone</label>
-                  <input id="addrPhone" class="w-full px-4 py-2.5 border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary/20 text-sm" type="tel" placeholder="+91 98765 43210"/>
+                  <label class="eo-label">Phone</label>
+                  <input id="addrPhone" class="eo-input" type="tel" placeholder="+91 98765 43210"/>
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-primary uppercase tracking-wider mb-1">Street Address</label>
-                  <textarea id="addrAddress" rows="2" class="w-full px-4 py-2.5 border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary/20 text-sm" placeholder="House no., street, area"></textarea>
+                  <label class="eo-label">Street Address</label>
+                  <textarea id="addrAddress" rows="2" class="eo-textarea !min-h-[96px]" placeholder="House no., street, area"></textarea>
                 </div>
                 <div class="grid grid-cols-3 gap-3">
-                  <input id="addrCity" class="px-3 py-2.5 border border-outline-variant rounded-xl text-sm" placeholder="City"/>
-                  <input id="addrState" class="px-3 py-2.5 border border-outline-variant rounded-xl text-sm" placeholder="State"/>
-                  <input id="addrPin" class="px-3 py-2.5 border border-outline-variant rounded-xl text-sm" placeholder="PIN"/>
+                  <input id="addrCity" class="eo-input" placeholder="City"/>
+                  <input id="addrState" class="eo-input" placeholder="State"/>
+                  <input id="addrPin" class="eo-input" placeholder="PIN"/>
                 </div>
-                <button type="submit" id="addrSaveBtn" class="bg-primary text-white text-sm font-bold px-6 py-2.5 rounded-xl hover:opacity-90 active:scale-[0.98] transition-all">Save Address</button>
+                <button type="submit" id="addrSaveBtn" class="eo-btn">Save Address</button>
               </form>
             </div>
           </section>
@@ -207,30 +188,30 @@
           <section id="supportPanel" class="tab-panel hidden">
             <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
               <div class="panel-card rounded-2xl p-6 space-y-4">
-                <h3 class="font-bold text-primary text-lg">Open a Ticket</h3>
+                <h3 class="text-2xl text-on-surface">Open a Ticket</h3>
                 <form id="ticketForm" class="space-y-4">
                   <div>
-                    <label class="block text-xs font-bold text-primary uppercase tracking-wider mb-1">Subject</label>
-                    <input id="ticketSubject" required class="w-full px-4 py-2.5 border border-outline-variant rounded-xl text-sm" placeholder="Delivery delay, wrong item..."/>
+                    <label class="eo-label">Subject</label>
+                    <input id="ticketSubject" required class="eo-input" placeholder="Delivery delay, wrong item..."/>
                   </div>
                   <div>
-                    <label class="block text-xs font-bold text-primary uppercase tracking-wider mb-1">Priority</label>
-                    <select id="ticketPriority" class="w-full px-4 py-2.5 border border-outline-variant rounded-xl text-sm">
+                    <label class="eo-label">Priority</label>
+                    <select id="ticketPriority" class="eo-input">
                       <option value="Low">Low</option>
                       <option value="Medium" selected>Medium</option>
                       <option value="High">High</option>
                     </select>
                   </div>
                   <div>
-                    <label class="block text-xs font-bold text-primary uppercase tracking-wider mb-1">Description</label>
-                    <textarea id="ticketDescription" required rows="4" class="w-full px-4 py-2.5 border border-outline-variant rounded-xl text-sm" placeholder="Describe your issue in detail..."></textarea>
+                    <label class="eo-label">Description</label>
+                    <textarea id="ticketDescription" required rows="4" class="eo-textarea !min-h-[96px]" placeholder="Describe your issue in detail..."></textarea>
                   </div>
-                  <button type="submit" class="w-full bg-primary text-white font-bold py-2.5 rounded-xl hover:opacity-90 text-sm">Submit Ticket</button>
+                  <button type="submit" class="eo-btn eo-btn-block">Submit Ticket</button>
                 </form>
                 <p id="ticketStatusMsg" class="text-xs font-bold hidden"></p>
               </div>
               <div class="panel-card rounded-2xl p-6">
-                <h3 class="font-bold text-primary text-lg mb-4">Ticket History</h3>
+                <h3 class="text-2xl text-on-surface mb-4">Ticket History</h3>
                 <div id="ticketsList" class="space-y-3 max-h-[420px] overflow-y-auto">
                   <p class="text-xs text-on-surface-variant">Loading...</p>
                 </div>
@@ -249,12 +230,11 @@
     </div>
   </div>
 
-  <div id="siteFooter"></div>
 
 <script type="module">
     import { initializeApp, getSupabase, getAuth, getCurrentUser, onAuthStateChanged, signOut,
-      doc, getDoc, setDoc, getDocs, collection, query, where, addDoc } from "./js/supabase-compat.js";
-    import { formatCurrency, mountStorefrontHeader, readStorefrontCart, renderInto, statusChip, productCard, syncStorefrontAuth, getMainProductImage, mountStorefrontFooter, writeStorefrontCart} from "./js/ermunai-components.js";
+      doc, getDoc, setDoc, getDocs, collection, query, where, addDoc } from "./js/supabase-compat.js?v=20261211";
+    import { formatCurrency, mountStorefrontHeader, readStorefrontCart, renderInto, statusChip, productCard, syncStorefrontAuth, getMainProductImage, mountStorefrontFooter, writeStorefrontCart} from "./js/ermunai-components.js?v=20261211";
 
     const API_BASE_URL = (location.hostname === "127.0.0.1" || location.hostname === "localhost")
       ? "http://localhost:5000"
@@ -297,8 +277,6 @@
 
     try {
       initializeApp();
-      mountStorefrontHeader("siteHeader", { active: "shop" });
-    mountStorefrontFooter("siteFooter");
     } catch (err) {
       console.error("Header init failed:", err);
     }
@@ -693,5 +671,6 @@
       if (!bootstrapped) showAuthGate();
     });
   </script>
+<script type="module" src="./js/site.js?v=20261212"></script>
 </body>
 </html>

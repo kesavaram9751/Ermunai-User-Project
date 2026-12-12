@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="scroll-smooth" lang="en">
+<html lang="en">
 <head>
   <meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8"/>
@@ -7,86 +7,41 @@
   <title>Order Placed Successfully! | Ermunai Organic</title>
   <meta content="Thank you for shopping organic products at Ermunai Organic. Your payment is verified." name="description"/>
   <link rel="icon" href="./images/logo.jpg" sizes="32x32" type="image/png">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          "colors": {
-            "primary": "#0d631b",
-            "success-leaf": "#43A047",
-            "surface": "#fbf9f3",
-            "on-surface": "#1b1c19",
-            "on-surface-variant": "#40493d",
-            "outline-variant": "#bfcaba",
-            "earth-dark": "#4E342E",
-            "glass-stroke": "rgba(46, 125, 50, 0.1)"
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="preconnect" href="https://svbsrgxqgzuibrrsywix.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/site.css?v=20261213">
 </head>
-<body class="bg-surface text-on-surface flex min-h-screen items-center justify-center p-4 selection:bg-primary/20 antialiased">
-  
-  <div class="w-full max-w-xl p-8 md:p-12 bg-white/70 backdrop-blur-md rounded-2xl border border-glass-stroke shadow-xl text-center space-y-6">
-    <div class="inline-flex w-16 h-16 bg-success-leaf/10 text-success-leaf rounded-full items-center justify-center">
-      <span class="material-symbols-outlined text-4xl font-fill">check_circle</span>
-    </div>
-    
-    <div class="space-y-2">
-      <h1 class="text-3xl font-extrabold text-primary">Order Placed Successfully!</h1>
-      <p class="text-sm text-on-surface-variant leading-relaxed">
-        Thank you for purchasing from <span class="font-bold text-primary">Ermunai Organic Farm Foods</span>! We have received your payment, and your order is being prepared.
-      </p>
-    </div>
-
-    <!-- Order reference ID box -->
-    <div class="p-4 bg-surface-container-low border border-glass-stroke rounded-xl text-sm" id="orderRefBox">
-      <span class="text-xs text-on-surface-variant font-semibold">Order Reference ID:</span>
-      <span class="block font-black text-earth-dark text-lg tracking-widest mt-1" id="orderIdText">ER-XXXXXXXX</span>
-    </div>
-
-    <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
-      <a href="shop.html" class="bg-primary text-white font-bold px-6 py-3 rounded-lg hover:opacity-90 active:scale-95 transition-all text-sm shadow-md">
-        Continue Shopping
-      </a>
-      <a id="orderHistoryLink" href="purchase.html" class="border-2 border-primary text-primary font-bold px-6 py-3 rounded-lg hover:bg-primary/5 active:scale-95 transition-all text-sm">
-        View Order History
-      </a>
-    </div>
-
-    <div class="text-left bg-success-leaf/5 border-l-4 border-l-success-leaf p-4 rounded-r-xl space-y-2 text-xs">
-      <h3 class="font-bold text-primary">Need Help or Support?</h3>
-      <p class="text-on-surface-variant">If you have any questions or require modifications regarding your delivery, please contact us:</p>
-      <div class="space-y-1 text-on-surface font-semibold pt-1">
-        <p>Phone: +91 98412 31996 / +91 98407 52833</p>
-        <p>Email: info@ermunaiorganicfarmfoods.com</p>
+<body data-page="thankyou" data-nav="none">
+<main>
+<section>
+  <div class="wrap">
+    <div class="stepper" style="justify-content:center"><span class="on"><i>1</i>Cart</span><hr><span class="on"><i>2</i>Details &amp; Payment</span><hr><span class="on"><i>3</i>Confirmation</span></div>
+    <div class="panel success">
+      <div class="tick"><span data-ic="check" style="display:contents"></span></div>
+      <span class="eyebrow">Thank you</span>
+      <h1 style="font-size:clamp(2rem,4vw,3rem);margin:.6rem 0">Order placed successfully!</h1>
+      <p class="muted" style="max-width:52ch;margin:0 auto 1.4rem">Thank you for shopping with Ermunai Organic Farm Foods. We have received your payment and your order is being prepared.</p>
+      <p id="orderRefBox" style="margin-bottom:2rem">Order reference: <b id="orderIdText" style="color:var(--forest)">—</b></p>
+      <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="shop.html">Continue shopping</a><a class="btn btn-ghost" id="orderHistoryLink" href="purchase.html">View my orders</a></div>
+      <div class="next-steps">
+        <div class="value"><i data-ic="box"></i><h4>We pack your order</h4><p>Your items are prepared and packed in our Chennai unit.</p></div>
+        <div class="value"><i data-ic="truck"></i><h4>It's on the way</h4><p>Delivery typically takes 3–7 business days.</p></div>
+        <div class="value"><i data-ic="phone"></i><h4>Need help?</h4><p><span data-store="phones">+91 98412 31996 / +91 98407 52833</span><br><span data-store="email">info@ermunaiorganicfarmfoods.com</span></p></div>
       </div>
     </div>
   </div>
-
-  <div id="siteFooter"></div>
-
-  <script>
-    // Extract order ID from url params
-    window.addEventListener("DOMContentLoaded", () => {
-      const params = new URLSearchParams(location.search);
-      if (params.get("guest") === "1") document.getElementById("orderHistoryLink").classList.add("hidden");
-      const orderId = params.get("order");
-      if (orderId) {
-        document.getElementById("orderIdText").textContent = orderId;
-      } else {
-        document.getElementById("orderRefBox").classList.add("hidden");
-      }
-    });
-  </script>
-  <script type="module">
-    import { mountStorefrontFooter } from "./js/ermunai-components.js";
-    mountStorefrontFooter("siteFooter");
-  </script>
+</section>
+</main>
+<script type="module" src="./js/site.js?v=20261212"></script>
+<script>
+  (() => {
+    const p = new URLSearchParams(location.search);
+    if (p.get("guest") === "1") document.getElementById("orderHistoryLink").remove();
+    const id = p.get("order");
+    if (id) document.getElementById("orderIdText").textContent = id;
+    else document.getElementById("orderRefBox").remove();
+  })();
+</script>
 </body>
 </html>

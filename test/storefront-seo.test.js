@@ -127,3 +127,23 @@ test("catalog failures return a retryable HTTP response", async () => {
   assert.equal(response.code, 503);
   assert.equal(response.headers["Retry-After"], "60");
 });
+
+test("catalogue rows are cached between requests and failures are not cached", async () => {
+  let calls = 0;
+  let fail = true;
+  const handler = createHandler(async url => {
+    calls += 1;
+    if (fail) return new Response("", { status: 503 });
+    const table = new URL(url).pathname.split("/").pop();
+    return Response.json(fixtures[table]);
+  });
+  const failed = await request(handler, "/shop");
+  assert.notEqual(failed.code, 200);
+  fail = false;
+  const before = calls;
+  assert.equal((await request(handler, "/shop")).code, 200);
+  const afterFirst = calls;
+  assert.ok(afterFirst > before);
+  assert.equal((await request(handler, "/shop")).code, 200);
+  assert.equal(calls, afterFirst);
+});

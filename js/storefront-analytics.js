@@ -3,7 +3,7 @@ let analyticsReady;
 async function initializeAnalytics() {
   let id = window.storefrontSeo?.analytics;
   if (!window.storefrontSeo?.managed) {
-    const { getDoc, doc, supabase } = await import("./supabase-compat.js");
+    const { getDoc, doc, supabase } = await import("./supabase-compat.js?v=20261211");
     const settings = await getDoc(doc(supabase, "settings", "seo.global"));
     id = settings.data()?.analytics;
   }

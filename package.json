@@ -7,7 +7,8 @@
     "sync:supabase": "node scripts/sync-supabase-config.js",
     "start": "node server.js",
     "test": "node --test",
-    "build:home-css": "tailwindcss --config tailwind.home.config.js --input css/home-utilities.input.css --output css/home-utilities.css --minify"
+    "build:home-css": "npm run build:css",
+    "build:css": "tailwindcss --config tailwind.home.config.js --input css/home-utilities.input.css --output css/storefront.css --minify"
   },
   "repository": {
     "type": "git",

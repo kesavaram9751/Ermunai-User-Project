@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="scroll-smooth" lang="en">
+<html lang="en">
 <head>
   <meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8"/>
@@ -7,623 +7,455 @@
   <title>Checkout | Ermunai Organic Farm Foods</title>
   <meta content="Secure e-commerce checkout for Ermunai Organic products. Address management, delivery options, and Razorpay integration." name="description"/>
   <link rel="icon" href="./images/logo.jpg" sizes="32x32" type="image/png">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          "colors": {
-            "secondary-fixed-dim": "#78dc77",
-            "surface-container-high": "#eae8e2",
-            "on-error-container": "#93000a",
-            "on-background": "#1b1c19",
-            "surface-container-low": "#f5f3ee",
-            "surface-tint": "#1b6d24",
-            "success-leaf": "#43A047",
-            "tertiary-container": "#85675c",
-            "primary-container": "#2e7d32",
-            "primary-fixed": "#a3f69c",
-            "inverse-primary": "#88d982",
-            "surface-dim": "#dbdad4",
-            "outline-variant": "#bfcaba",
-            "surface-cream": "#FFFDF7",
-            "on-secondary-fixed-variant": "#005313",
-            "secondary-container": "#91f78e",
-            "on-tertiary": "#ffffff",
-            "primary": "#0d631b",
-            "tertiary-fixed": "#ffdbce",
-            "surface-container-highest": "#e4e2dd",
-            "on-secondary": "#ffffff",
-            "tertiary-fixed-dim": "#e4beb2",
-            "on-tertiary-container": "#ffeee8",
-            "outline": "#707a6c",
-            "on-error": "#ffffff",
-            "error-container": "#ffdad6",
-            "on-secondary-fixed": "#002204",
-            "on-surface": "#1b1c19",
-            "surface": "#fbf9f3",
-            "inverse-on-surface": "#f2f1eb",
-            "on-tertiary-fixed-variant": "#5b4137",
-            "secondary-fixed": "#94f990",
-            "secondary": "#006e1c",
-            "tertiary": "#6b4f45",
-            "on-primary-container": "#cbffc2",
-            "surface-variant": "#e4e2dd",
-            "on-primary-fixed-variant": "#005312",
-            "background": "#fbf9f3",
-            "surface-bright": "#fbf9f3",
-            "error": "#ba1a1a",
-            "on-primary-fixed": "#002204",
-            "on-primary": "#ffffff",
-            "surface-container": "#f0eee8",
-            "glass-stroke": "rgba(46, 125, 50, 0.1)",
-            "on-surface-variant": "#40493d",
-            "primary-fixed-dim": "#88d982",
-            "earth-dark": "#4E342E",
-            "on-tertiary-fixed": "#2b160f",
-            "on-secondary-container": "#00731e",
-            "inverse-surface": "#30312d",
-            "surface-container-lowest": "#ffffff"
-          },
-          "borderRadius": {
-            "DEFAULT": "0.25rem",
-            "lg": "0.5rem",
-            "xl": "0.75rem",
-            "full": "9999px"
-          },
-          "spacing": {
-            "margin-desktop": "64px",
-            "gutter": "32px",
-            "unit": "8px",
-            "margin-mobile": "20px",
-            "stack-md": "40px",
-            "stack-lg": "80px",
-            "container-max": "1280px"
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    .glass-nav {
-      background: rgba(251, 249, 243, 0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-    }
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-      vertical-align: middle;
-    }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.75);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(46, 125, 50, 0.1);
-    }
-  </style>
+  <link rel="preconnect" href="https://svbsrgxqgzuibrrsywix.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/site.css?v=20261213">
 </head>
-<body class="bg-surface text-on-surface antialiased overflow-x-hidden">
-  <div id="siteHeader"></div>
-
-  <main id="checkoutPage" class="hidden pt-24 pb-stack-lg max-w-container-max mx-auto w-full px-margin-mobile md:px-margin-desktop">
-    <!-- Header -->
-    <header class="mb-10 text-left">
-      <h1 class="text-3xl md:text-4xl font-extrabold text-primary mb-2">Secure Checkout</h1>
-      <p class="text-on-surface-variant">Provide your shipping address and complete payment securely via Razorpay.</p>
-    </header>
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
-      <!-- Steps Forms Left -->
-      <section class="lg:col-span-8 space-y-6">
-        
-        <!-- Step 1: Address Details -->
-        <div class="glass-card p-6 rounded-xl space-y-4">
-          <h2 class="text-lg font-bold text-primary flex items-center gap-2 border-b border-glass-stroke pb-3">
-            <span class="material-symbols-outlined">home</span> 1. Shipping Address Details
-          </h2>
-          <form id="checkoutForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="md:col-span-2 space-y-1">
-              <label class="block text-xs font-bold text-primary uppercase tracking-widest" for="name">Full Name</label>
-              <input id="name" name="name" class="w-full px-4 py-2.5 border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm" required type="text" placeholder="John Doe"/>
-            </div>
-            <div class="space-y-1">
-              <label class="block text-xs font-bold text-primary uppercase tracking-widest" for="phone">Phone Number</label>
-              <input id="phone" name="phone" class="w-full px-4 py-2.5 border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm" required type="tel" placeholder="e.g. +91 9876543210"/>
-            </div>
-            <div class="space-y-1">
-              <label class="block text-xs font-bold text-primary uppercase tracking-widest" for="pin">PIN Code</label>
-              <input id="pin" name="pin" class="w-full px-4 py-2.5 border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm" required type="text" inputmode="numeric" pattern="[0-9]{6}" placeholder="600091"/>
-            </div>
-            <div class="md:col-span-2 space-y-1">
-              <label class="block text-xs font-bold text-primary uppercase tracking-widest" for="email">Email (optional)</label>
-              <input id="email" name="email" class="w-full px-4 py-2.5 border border-outline-variant rounded-lg text-sm" type="email" autocomplete="email"/>
-            </div>
-            <div class="md:col-span-2 space-y-1">
-              <label class="block text-xs font-bold text-primary uppercase tracking-widest" for="address">Delivery Address</label>
-              <textarea id="address" name="address" rows="3" class="w-full px-4 py-2.5 border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm" required placeholder="Flat/House no., Building, Street name"></textarea>
-            </div>
-            <div class="space-y-1">
-              <label class="block text-xs font-bold text-primary uppercase tracking-widest" for="city">City</label>
-              <input id="city" name="city" class="w-full px-4 py-2.5 border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm" required type="text" placeholder="Chennai"/>
-            </div>
-            <div class="space-y-1">
-              <label class="block text-xs font-bold text-primary uppercase tracking-widest" for="state">State</label>
-              <input id="state" name="state" class="w-full px-4 py-2.5 border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm" required type="text" placeholder="Tamil Nadu"/>
-            </div>
-          </form>
+<body data-page="checkout" data-nav="shop">
+<main>
+<section class="page-hero" style="padding:3.5rem 0 2.5rem">
+  <div class="wrap">
+    <div class="crumbs fade-up"><a href="index.html">Home</a> / <a href="cart.html">Cart</a> / <span>Checkout</span></div>
+    <h1 class="fade-up d1">Checkout</h1>
+  </div>
+</section>
+<section style="padding-top:3rem">
+  <div class="wrap">
+    <div class="stepper"><span class="on"><i>1</i>Cart</span><hr><span class="on"><i>2</i>Details &amp; Payment</span><hr><span><i>3</i>Confirmation</span></div>
+    <div class="cart-layout" id="coWrap">
+      <form id="coForm" class="panel" novalidate>
+        <h3>Contact</h3>
+        <div class="form-grid">
+          <div class="field-l"><label for="name">Full name</label><input class="inp" id="name" name="name" required autocomplete="name" placeholder="Your name"></div>
+          <div class="field-l"><label for="phone">Mobile (WhatsApp)</label><input class="inp" id="phone" name="phone" required type="tel" autocomplete="tel" pattern="[0-9+ ]{10,15}" placeholder="10-digit mobile"></div>
+          <div class="field-l full"><label for="email">Email</label><input class="inp" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
         </div>
-
-        <!-- Step 2: Delivery Option -->
-        <div class="glass-card p-6 rounded-xl space-y-4">
-          <h2 class="text-lg font-bold text-primary flex items-center gap-2 border-b border-glass-stroke pb-3">
-            <span class="material-symbols-outlined">local_shipping</span> 2. Delivery Options
-          </h2>
-          <div class="space-y-1">
-            <label class="block text-xs font-bold text-primary uppercase tracking-widest" for="deliveryOption">Select Speed</label>
-            <select id="deliveryOption" class="w-full px-4 py-2.5 border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm cursor-pointer">
-              <option value="standard">Standard Delivery (3-5 Business Days)</option>
-              <option value="express">Express Delivery (+₹50, Next Day Delivery)</option>
-            </select>
-          </div>
+        <h3 style="margin-top:2rem">Delivery address</h3>
+        <div class="form-grid">
+          <div class="field-l full"><label for="address">Address</label><input class="inp" id="address" name="address" required autocomplete="street-address" placeholder="House no, street, area, landmark"></div>
+          <div class="field-l"><label for="city">City</label><input class="inp" id="city" name="city" required autocomplete="address-level2" placeholder="City"></div>
+          <div class="field-l"><label for="pin">PIN code</label><input class="inp" id="pin" name="pin" required pattern="[0-9]{6}" maxlength="6" inputmode="numeric" autocomplete="postal-code" placeholder="6-digit PIN"></div>
+          <div class="field-l full"><label for="state">State</label><input class="inp" id="state" name="state" required list="stateList" autocomplete="address-level1" placeholder="Tamil Nadu">
+            <datalist id="stateList"><option>Tamil Nadu</option><option>Karnataka</option><option>Kerala</option><option>Andhra Pradesh</option><option>Telangana</option><option>Puducherry</option><option>Maharashtra</option><option>Delhi</option><option>Gujarat</option><option>West Bengal</option></datalist></div>
         </div>
-
-      </section>
-
-      <!-- Summary Right -->
-      <aside class="lg:col-span-4 space-y-6">
-        <div class="glass-card p-6 rounded-xl space-y-6">
-          <h2 class="text-lg font-bold text-primary border-b border-glass-stroke pb-3 flex items-center gap-2">
-            <span class="material-symbols-outlined">shopping_basket</span> Review Cart Items
-          </h2>
-          <div id="itemsList" class="space-y-3 divide-y divide-glass-stroke max-h-48 overflow-y-auto"></div>
-          <div id="summaryRows" class="space-y-1 pt-4 border-t border-glass-stroke"></div>
-          
-          <button id="btnPay" class="w-full bg-primary text-white font-bold py-3.5 px-6 rounded-lg hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-2 text-sm shadow-md">
-            <span class="material-symbols-outlined">payments</span> Pay with Razorpay
-          </button>
-          <button id="invoicePreview" class="w-full py-2.5 border border-outline-variant text-on-surface-variant font-bold rounded-lg hover:bg-surface-container-high active:scale-95 transition-all text-xs flex items-center justify-center gap-1">
-            <span class="material-symbols-outlined text-sm">download_for_offline</span> Generate Proforma Invoice
-          </button>
+        <h3 style="margin-top:2rem">Delivery</h3>
+        <div class="paym">
+          <label><input type="radio" name="deliveryOption" value="standard" checked><div>Standard delivery<small>3–7 business days · shipping based on PIN code &amp; weight</small></div></label>
+          <label><input type="radio" name="deliveryOption" value="express"><div>Express delivery<small>+₹50 · faster dispatch</small></div></label>
         </div>
-      </aside>
+        <h3 style="margin-top:2rem">Payment</h3>
+        <div class="paym">
+          <label><input type="radio" name="pay" checked><div>UPI / Cards / Net banking / Wallets<small>Secure payment via Razorpay</small></div></label>
+        </div>
+      </form>
+      <div class="panel summary" id="coSummary"><div class="skel" style="aspect-ratio:auto;height:18rem"></div></div>
     </div>
-  </main>
-
-  <div id="siteFooter"></div>
-
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  </div>
+</section>
+</main>
+<script type="module" src="./js/site.js?v=20261212"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
 <script type="module">
-    import { trackStorefront } from "./js/storefront-analytics.js";
-    import { initializeApp } from "./js/supabase-compat.js";
-    import { getSupabase, doc, getDoc, setDoc } from "./js/supabase-compat.js";
-    import { getAuth, onAuthStateChanged, signOut } from "./js/supabase-compat.js";
-    import { formatCurrency, getStorefrontCartKey, mountStorefrontHeader, readStorefrontCart, renderInto, summaryRow, mountStorefrontFooter, syncStorefrontAuth} from "./js/ermunai-components.js";
-    mountStorefrontHeader("siteHeader", { active: "cart" });
-    mountStorefrontFooter("siteFooter");
+  import { db, auth, authReady, getCart, getCartKey, totals, summaryRows, money, esc, ic, thumb, trackStorefront, toast } from "./js/site.js?v=20261212";
+  import { doc, getDoc, setDoc } from "./js/supabase-compat.js?v=20261211";
 
-    const PRODUCTION_API_BASE_URL = "https://ermunai-user-project.onrender.com";
-    const API_BASE_URLS = (location.hostname === "127.0.0.1" || location.hostname === "localhost")
-      ? ["http://localhost:5000"]
-      : [PRODUCTION_API_BASE_URL];
-    const app = initializeApp();
-    const db = getSupabase(app);
-    const auth = getAuth(app);
+  const API_BASE_URLS = (location.hostname === "127.0.0.1" || location.hostname === "localhost")
+    ? ["http://localhost:5000"] : ["https://ermunai-user-project.onrender.com"];
+  const form = document.getElementById("coForm");
+  const box = document.getElementById("coSummary");
+  let cart = [], q = { subtotal: 0, discount: 0, shipping: 0, tax: 0, total: 0 };
+  let isProcessing = false, razorpayKeyId = "", activeApiBaseUrl = "", retryOrderSave = null, user = null, cartKey = "";
+  // Single source of truth for the pay button + status message, so re-renders never reset it.
+  let payState = { label: "", busy: false, hint: "" };
+  let notice = null; // { type: "err" | "warn" | "info" | "ok", title, text, html }
+  let slowTimer = 0;
 
-    let currentUser = null;
-    let cartKey = "";
-    let cart = [];
-    let subtotal = 0;
-    let shipping = 0;
-    let tax = 0;
-    let discount = 0;
-    let total = 0;
-    let isProcessing = false;
-    let razorpayKeyId = "";
-    let activeApiBaseUrl = "";
+  const API_TIMEOUT_MS = 75000; // the payment server can take up to a minute to wake up
+  async function apiFetch(path, options = {}) {
+    const bases = activeApiBaseUrl ? [activeApiBaseUrl, ...API_BASE_URLS.filter(b => b !== activeApiBaseUrl)] : API_BASE_URLS;
+    let lastError = null;
+    for (const base of bases) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), API_TIMEOUT_MS);
+      try { const r = await fetch(base + path, { ...options, signal: ctrl.signal }); activeApiBaseUrl = base; return r; }
+      catch (error) {
+        lastError = error.name === "AbortError" ? new Error("The payment server is taking too long to respond. Please check your connection and try again.") : error;
+        console.warn(`Checkout API unavailable at ${base}${path}:`, error);
+      } finally { clearTimeout(timer); }
+    }
+    if (!navigator.onLine) throw new Error("You appear to be offline. Reconnect to the internet and try again.");
+    throw lastError instanceof TypeError ? new Error("We couldn't reach the payment server. Please check your connection and try again.") : (lastError || new Error("Checkout API is unavailable."));
+  }
+  async function readJson(resp) { try { return await resp.json(); } catch { return {}; } }
+  const deliveryOption = () => form.deliveryOption.value;
+  const coupon = () => localStorage.getItem("checkout_coupon") || "";
+  const sizeOf = i => [i.quantityValue && `${i.quantityValue} ${i.quantityType || ""}`.trim(), i.variantName].filter(Boolean).join(" · ");
 
-    const form = document.getElementById("checkoutForm");
-    const btnPay = document.getElementById("btnPay");
-    const checkoutPage = document.getElementById("checkoutPage");
+  function render() {
+    const pin = form.pin.value.trim();
+    q = totals(cart, { pin, coupon: coupon(), express: deliveryOption() === "express" });
+    drawSummary(/^\d{6}$/.test(pin));
+  }
+  function drawSummary(pinEntered) {
+    box.innerHTML = `<h3>Order Summary</h3><div class="mini">${cart.map(i => `<div class="ci">${thumb({ ...i, img: i.image, cat: i.category, size: sizeOf(i) })}<span class="q">${Number(i.qty || 1)}</span><div><b>${esc(i.name)}</b><small>${esc(sizeOf(i))}</small></div><div class="price">${money(Number(i.price || 0) * Number(i.qty || 1))}</div></div>`).join("")}</div>
+      ${summaryRows(q, { pinEntered, coupon: coupon() })}
+      <div id="payNotice" aria-live="polite"></div>
+      <button class="btn btn-primary btn-block pay-btn" style="margin-top:1.2rem" type="button" id="btnPay"></button>
+      <p class="pay-hint" id="payHint" aria-live="polite"></p>
+      <button class="btn btn-ghost btn-block" style="margin-top:.6rem" type="button" id="invoicePreview"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Download proforma invoice (PDF)</span></button>
+      <div class="secure">${ic("lock")} Secure payments via Razorpay · UPI, cards, net banking &amp; wallets</div>`;
+    document.getElementById("btnPay").onclick = payNow;
+    document.getElementById("invoicePreview").onclick = invoicePreview;
+    paintPay();
+  }
+  function paintPay() {
+    const b = document.getElementById("btnPay");
+    if (b) {
+      const idle = retryOrderSave ? "Retry saving my order" : `Pay ${money(q.total)} securely`;
+      b.disabled = payState.busy;
+      b.classList.toggle("is-busy", payState.busy);
+      b.setAttribute("aria-busy", String(payState.busy));
+      b.innerHTML = payState.busy
+        ? `<span class="spinner" aria-hidden="true"></span><span>${esc(payState.label)}</span>`
+        : `${ic("lock")}<span>${esc(idle)}</span>`;
+    }
+    const h = document.getElementById("payHint");
+    if (h) h.textContent = payState.busy ? payState.hint : "";
+    const n = document.getElementById("payNotice");
+    if (n) n.innerHTML = notice ? `<div class="pay-alert ${notice.type}" role="${notice.type === "err" ? "alert" : "status"}">
+      <b>${esc(notice.title)}</b>${notice.text ? `<span>${esc(notice.text)}</span>` : ""}${notice.html || ""}</div>` : "";
+  }
+  function setBusy(label, hint = "") {
+    isProcessing = true; payState = { label, busy: true, hint }; form.classList.add("is-locked"); paintPay();
+  }
+  function setIdle() {
+    isProcessing = false; payState = { label: "", busy: false, hint: "" }; form.classList.remove("is-locked");
+    clearTimeout(slowTimer); paintPay();
+  }
+  function showNotice(type, title, text = "", html = "") { notice = { type, title, text, html }; paintPay(); if (type === "err") document.getElementById("payNotice")?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  const supportLink = ref => `<a class="pay-alert-link" href="https://wa.me/919840752833?text=${encodeURIComponent("Hi Ermunai, I need help with my order. Payment reference: " + ref)}" target="_blank" rel="noopener">Contact support on WhatsApp</a>`;
 
-    async function apiFetch(path, options = {}) {
-      const bases = activeApiBaseUrl
-        ? [activeApiBaseUrl, ...API_BASE_URLS.filter(base => base !== activeApiBaseUrl)]
-        : API_BASE_URLS;
-      let lastError = null;
+  /* ---------- Inline form validation ---------- */
+  const FIELD_MESSAGES = {
+    name: "Please enter your full name.",
+    phone: "Enter a valid 10-digit mobile number.",
+    email: "Enter a valid email address, or leave it empty.",
+    address: "Please enter your delivery address.",
+    city: "Please enter your city.",
+    pin: "Enter a valid 6-digit PIN code.",
+    state: "Please enter your state."
+  };
+  function fieldError(input, message) {
+    const wrap = input.closest(".field-l");
+    let el = wrap?.querySelector(".field-err");
+    input.classList.toggle("invalid", !!message);
+    input.setAttribute("aria-invalid", message ? "true" : "false");
+    if (!wrap) return;
+    if (message && !el) { el = document.createElement("small"); el.className = "field-err"; el.id = input.id + "Err"; wrap.appendChild(el); input.setAttribute("aria-describedby", el.id); }
+    if (el) el.textContent = message || "";
+  }
+  function validateField(input) {
+    const value = input.value.trim();
+    let bad = !input.checkValidity();
+    if (input.name === "phone" && value) bad = bad || value.replace(/\D/g, "").replace(/^(?:91|0)(?=\d{10}$)/, "").length !== 10;
+    fieldError(input, bad ? (FIELD_MESSAGES[input.name] || input.validationMessage) : "");
+    return !bad;
+  }
+  function validateForm() {
+    const inputs = [...form.querySelectorAll(".inp")];
+    const invalid = inputs.filter(input => !validateField(input));
+    if (invalid.length) {
+      invalid[0].scrollIntoView({ block: "center", behavior: "smooth" });
+      setTimeout(() => invalid[0].focus({ preventScroll: true }), 350);
+      showNotice("warn", "Please check your details", `${invalid.length === 1 ? "One field needs" : invalid.length + " fields need"} attention before payment.`);
+      return false;
+    }
+    if (notice?.type === "warn") { notice = null; paintPay(); }
+    return true;
+  }
+  form.querySelectorAll(".inp").forEach(input => {
+    input.addEventListener("blur", () => { if (input.value.trim() || input.classList.contains("invalid")) validateField(input); });
+    input.addEventListener("input", () => { if (input.classList.contains("invalid")) validateField(input); });
+  });
 
-      for (const baseUrl of bases) {
-        try {
-          const response = await fetch(`${baseUrl}${path}`, options);
-          activeApiBaseUrl = baseUrl;
-          return response;
-        } catch (error) {
-          lastError = error;
-          console.warn(`Checkout API unavailable at ${baseUrl}${path}:`, error);
-        }
+  /* ---------- Razorpay script ---------- */
+  function ensureRazorpay(timeoutMs = 12000) {
+    if (window.Razorpay) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      let script = document.querySelector('script[src*="checkout.razorpay.com"]');
+      if (!script || script.dataset.failed) {
+        script = document.createElement("script");
+        script.src = "https://checkout.razorpay.com/v1/checkout.js";
+        document.head.appendChild(script);
       }
-
-      throw lastError || new Error("Checkout API is unavailable.");
-    }
-
-    function getWeightInGrams(item) {
-      const value = Number(item.quantityValue || 0);
-      const type = String(item.quantityType || "").toLowerCase();
-      if (!value) return 250;
-      if (type === "g" || type === "ml") return value;
-      if (type === "kg" || type === "l" || type === "lt") return value * 1000;
-      return 250;
-    }
-
-    function computeShipping(pin, items) {
-      if (!pin || !items.length) return 0;
-      const regionCharge = /^60/.test(pin) ? 50 : /^6|^5/.test(pin) ? 70 : 100;
-      const totalWeight = items.reduce((sum, item) => sum + getWeightInGrams(item) * Number(item.qty || 1), 0);
-      const weightExtra = totalWeight > 2000 ? 100 : totalWeight > 1000 ? 60 : totalWeight > 500 ? 30 : 0;
-      const expressExtra = document.getElementById("deliveryOption").value === "express" ? 50 : 0;
-      return regionCharge + weightExtra + expressExtra;
-    }
-
-    function updateTotals() {
-      subtotal = cart.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.qty || 1), 0);
-      
-      const savedCoupon = localStorage.getItem("checkout_coupon") || "";
-      discount = savedCoupon === "FARM10" ? Math.min(35, subtotal) : 0;
-      
-      const pinVal = form.pin.value.trim();
-      shipping = computeShipping(pinVal, cart);
-      
-      tax = Math.round(subtotal * 0.05);
-      total = subtotal - discount + shipping + tax;
-
-      // Render items list
-      renderInto("itemsList", cart, item => `
-        <div class="flex justify-between items-center text-xs py-1">
-          <span class="text-on-surface-variant line-clamp-1 max-w-[180px]">${item.name} <span class="font-bold">x${item.qty}</span></span>
-          <span class="font-extrabold text-earth-dark">${formatCurrency(Number(item.price || 0) * Number(item.qty || 1))}</span>
-        </div>`);
-
-      renderSummary();
-    }
-
-    function renderSummary() {
-      renderInto("summaryRows", [
-        { label: "Subtotal", value: formatCurrency(subtotal) },
-        { label: "Discount Code", value: `- ${formatCurrency(discount)}` },
-        { label: "Shipping & Handling", value: shipping ? formatCurrency(shipping) : "Enter PIN Code" },
-        { label: "GST (5%)", value: formatCurrency(tax) },
-        { label: "Grand Total", value: formatCurrency(total), total: true }
-      ], summaryRow);
-    }
-
-    function buildOrder() {
-      return {
-        items: cart,
-        subtotal,
-        discount,
-        tax,
-        shipping,
-        total,
-        customer: {
-          name: form.name.value.trim(),
-          phone: form.phone.value.trim(),
-          email: form.email.value.trim(),
-          address: form.address.value.trim(),
-          pin: form.pin.value.trim(),
-          city: form.city.value.trim(),
-          state: form.state.value.trim()
-        },
-        deliveryOption: document.getElementById("deliveryOption").value
+      const started = Date.now();
+      const tick = () => {
+        if (window.Razorpay) return resolve();
+        if (Date.now() - started > timeoutMs) return reject(new Error("The Razorpay payment window couldn't load. Disable any ad blocker for this site or check your connection, then try again."));
+        setTimeout(tick, 150);
       };
-    }
+      script.addEventListener("error", () => { script.dataset.failed = "1"; reject(new Error("The Razorpay payment window couldn't load. Check your connection and try again.")); }, { once: true });
+      tick();
+    });
+  }
 
-    async function logFailedPayment(user, orderId, reason) {
-      if (!user) return;
-      try {
-        const idToken = await user.getIdToken(true);
-        await apiFetch("/payment-failed", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": "Bearer " + idToken
-          },
-          body: JSON.stringify({ orderId, reason })
-        });
-      } catch (err) {
-        console.warn("Unable to log failed payment:", err);
-      }
-    }
+  function buildOrder() {
+    const f = name => form[name].value.trim();
+    return { items: cart, ...q, deliveryOption: deliveryOption(),
+      customer: { name: f("name"), phone: f("phone"), email: f("email"), address: f("address"), pin: f("pin"), city: f("city"), state: f("state") } };
+  }
+  async function checkoutHeaders(u) {
+    const headers = { "Content-Type": "application/json" };
+    if (u) headers.Authorization = "Bearer " + await u.getIdToken(true);
+    return headers;
+  }
+  async function logFailedPayment(u, orderId, reason) {
+    if (!u) return;
+    try { await apiFetch("/payment-failed", { method: "POST", headers: await checkoutHeaders(u), body: JSON.stringify({ orderId, reason }) }); }
+    catch (err) { console.warn("Unable to log failed payment:", err); }
+  }
+  let configPromise = null;
+  function loadPublicConfig() {
+    configPromise ||= apiFetch("/public-config")
+      .then(readJson).then(data => { razorpayKeyId = data.razorpayKeyId || ""; })
+      .catch(error => { console.warn("Unable to load public checkout config:", error); })
+      .finally(() => { if (!razorpayKeyId) configPromise = null; });
+    return configPromise;
+  }
 
-    async function loadPublicConfig() {
-      try {
-        const response = await apiFetch("/public-config");
-        const config = await response.json();
-        razorpayKeyId = config.razorpayKeyId || "";
-      } catch (error) {
-        console.warn("Unable to load public checkout config:", error);
-      }
-    }
-
-    let retryOrderSave = null;
-
-    async function checkoutHeaders(user) {
-      const headers = { "Content-Type": "application/json" };
-      if (user) headers.Authorization = "Bearer " + await user.getIdToken(true);
-      return headers;
-    }
-
-    async function payNow() {
-      if (isProcessing) return;
-      if (retryOrderSave) return retryOrderSave();
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-      if (!cart.length) {
-        alert("Your cart is empty.");
-        return;
-      }
-
-      isProcessing = true;
-      btnPay.disabled = true;
-      btnPay.textContent = "Initiating payment gateway...";
-
-      updateTotals();
-      const order = buildOrder();
-      const checkoutUser = currentUser;
-      const orderCartKey = cartKey;
-      void trackStorefront("begin_checkout", order.items, { value: order.subtotal });
-      let razorpayOrderId = "";
-
-      try {
-        const createResp = await apiFetch("/create-order", {
-          method: "POST",
-          headers: await checkoutHeaders(checkoutUser),
-          body: JSON.stringify({
-            cart: order.items, customer: order.customer, deliveryOption: order.deliveryOption,
-            coupon: localStorage.getItem("checkout_coupon") || ""
-          })
-        });
-
-        const razorpayOrder = await createResp.json();
-        if (!createResp.ok) throw new Error(razorpayOrder.error || "Unable to create Razorpay order");
-        razorpayOrderId = razorpayOrder.id;
-        ({ subtotal, discount, shipping, tax, total } = razorpayOrder);
-        renderSummary();
-        if (!razorpayKeyId) await loadPublicConfig();
-        if (!razorpayKeyId) throw new Error("Payment configuration is unavailable. Please try again later.");
-
-        const options = {
-          key: razorpayKeyId,
-          amount: razorpayOrder.amount,
-          currency: "INR",
-          name: "Ermunai Organic Farm Foods",
-          description: "Ermunai Store Order",
-          order_id: razorpayOrderId,
-          handler(response) {
-            retryOrderSave = async () => {
-              isProcessing = true;
-              btnPay.disabled = true;
-              btnPay.textContent = "Verifying payment and saving order...";
-              try {
-                const saveResp = await apiFetch("/save-order", {
-                  method: "POST",
-                  headers: await checkoutHeaders(checkoutUser),
-                  body: JSON.stringify({
-                    checkoutToken: razorpayOrder.checkoutToken,
-                    orderData: {
-                      customer: order.customer,
-                      payment_id: response.razorpay_payment_id,
-                      order_id: response.razorpay_order_id,
-                      signature: response.razorpay_signature
-                    }
-                  })
-                });
-                const result = await saveResp.json();
-                if (!saveResp.ok) throw new Error(result.error || "Unable to save order.");
-
-                if (checkoutUser) {
-                  const { email, name, ...address } = order.customer;
-                  await setDoc(doc(db, "users", checkoutUser.uid), {
-                    ...address, displayName: name, updatedAt: new Date().toISOString()
-                  }, { merge: true }).catch(error => console.warn("Unable to save delivery profile:", error));
-                }
-                const transactionId = String(result.id || response.razorpay_order_id);
-                void trackStorefront("purchase", order.items, {
-                  transaction_id: transactionId, value: razorpayOrder.subtotal - razorpayOrder.discount,
-                  tax: razorpayOrder.tax, shipping: razorpayOrder.shipping
-                });
-                localStorage.removeItem(orderCartKey);
-                localStorage.removeItem("checkout_pin");
-                localStorage.removeItem("checkout_coupon");
-                const confirmation = new URLSearchParams({ order: transactionId });
-                if (!checkoutUser) confirmation.set("guest", "1");
-                window.location.href = "thankyou.html?" + confirmation;
-              } catch (error) {
-                console.error("Order save failed:", error);
-                alert("Your payment was submitted. Retry saving your order or contact support with reference " + response.razorpay_payment_id + ".");
-                isProcessing = false;
-                btnPay.disabled = false;
-                btnPay.textContent = "Retry Order Save";
+  async function payNow() {
+    if (isProcessing) return;
+    if (retryOrderSave) return retryOrderSave();
+    if (!cart.length) { showNotice("warn", "Your cart is empty", "Add a product before checking out."); return; }
+    if (!validateForm()) return;
+    notice = null;
+    render();
+    const order = buildOrder(), checkoutUser = user, orderCartKey = cartKey;
+    setBusy("Creating your secure order…", "Please don't close or refresh this page.");
+    slowTimer = setTimeout(() => {
+      if (isProcessing && payState.label.startsWith("Creating")) { payState.hint = "Connecting to the secure payment server. This can take up to a minute the first time, so please wait."; paintPay(); }
+    }, 5000);
+    void trackStorefront("begin_checkout", order.items, { value: order.subtotal });
+    void ensureRazorpay().catch(() => {}); // start loading in parallel
+    let razorpayOrderId = "";
+    try {
+      const createResp = await apiFetch("/create-order", { method: "POST", headers: await checkoutHeaders(checkoutUser),
+        body: JSON.stringify({ cart: order.items, customer: order.customer, deliveryOption: order.deliveryOption, coupon: coupon() }) });
+      const rzOrder = await readJson(createResp);
+      if (!createResp.ok) throw new Error(rzOrder.error || "We couldn't start your payment. Please try again.");
+      clearTimeout(slowTimer);
+      razorpayOrderId = rzOrder.id;
+      q = { subtotal: rzOrder.subtotal, discount: rzOrder.discount, shipping: rzOrder.shipping, tax: rzOrder.tax, total: rzOrder.total };
+      drawSummary(true);
+      setBusy("Opening Razorpay…", "Complete the payment in the Razorpay window.");
+      if (!razorpayKeyId) await loadPublicConfig();
+      if (!razorpayKeyId) throw new Error("Payment configuration is unavailable right now. Please try again in a moment.");
+      await ensureRazorpay();
+      let paymentFailure = "";
+      const rzp = new window.Razorpay({
+        key: razorpayKeyId, amount: rzOrder.amount, currency: "INR", name: "Ermunai Organic Farm Foods",
+        description: "Ermunai Store Order", order_id: razorpayOrderId,
+        handler(response) {
+          retryOrderSave = async () => {
+            notice = null;
+            setBusy("Confirming your payment…", "Payment received. Saving your order, please don't close this page.");
+            try {
+              const saveResp = await apiFetch("/save-order", { method: "POST", headers: await checkoutHeaders(checkoutUser),
+                body: JSON.stringify({ checkoutToken: rzOrder.checkoutToken, orderData: { customer: order.customer,
+                  payment_id: response.razorpay_payment_id, order_id: response.razorpay_order_id, signature: response.razorpay_signature } }) });
+              const result = await readJson(saveResp);
+              if (!saveResp.ok) throw new Error(result.error || "Unable to save order.");
+              if (checkoutUser) {
+                const { email, name, ...address } = order.customer;
+                await setDoc(doc(db, "users", checkoutUser.uid), { ...address, displayName: name, updatedAt: new Date().toISOString() }, { merge: true })
+                  .catch(error => console.warn("Unable to save delivery profile:", error));
               }
-            };
-            void retryOrderSave();
-          },
-          prefill: {
-            name: order.customer.name,
-            contact: order.customer.phone,
-            email: order.customer.email
-          },
-          modal: {
-            ondismiss() {
-              isProcessing = false;
-              btnPay.disabled = false;
-              btnPay.textContent = "Pay with Razorpay";
-              logFailedPayment(checkoutUser, razorpayOrderId, "Payment popup closed by customer");
+              const transactionId = String(result.id || response.razorpay_order_id);
+              void trackStorefront("purchase", order.items, { transaction_id: transactionId, value: rzOrder.subtotal - rzOrder.discount, tax: rzOrder.tax, shipping: rzOrder.shipping });
+              localStorage.removeItem(orderCartKey); localStorage.removeItem("checkout_pin"); localStorage.removeItem("checkout_coupon");
+              const confirmation = new URLSearchParams({ order: transactionId });
+              if (!checkoutUser) confirmation.set("guest", "1");
+              setBusy("Payment successful! Redirecting…");
+              location.href = "thankyou.html?" + confirmation;
+            } catch (error) {
+              console.error("Order save failed:", error);
+              setIdle();
+              showNotice("err", "Payment received, but your order wasn't saved yet",
+                `Your money is safe. Tap “Retry saving my order” below. If it keeps failing, contact us with payment reference ${response.razorpay_payment_id}.`,
+                supportLink(response.razorpay_payment_id));
             }
-          },
-          theme: { color: "#0d631b" }
-        };
-
-        new Razorpay(options).open();
-      } catch (error) {
-        console.error("Payment initiation failed:", error);
-        alert(error.message || "Failed to create order transaction. Please try again.");
-        isProcessing = false;
-        btnPay.disabled = false;
-        btnPay.textContent = "Pay with Razorpay";
-        if (razorpayOrderId) {
-          logFailedPayment(checkoutUser, razorpayOrderId, error.message || "Order creation failure");
-        }
-      }
+          };
+          void retryOrderSave();
+        },
+        prefill: { name: order.customer.name, contact: order.customer.phone, email: order.customer.email },
+        notes: { deliveryOption: order.deliveryOption },
+        modal: {
+          confirm_close: true,
+          ondismiss() {
+            if (retryOrderSave) return; // payment already captured; save flow owns the UI
+            setIdle();
+            if (paymentFailure) showNotice("err", "Payment failed", paymentFailure + " No money was taken. You can try again or use another payment method.");
+            else showNotice("info", "Payment cancelled", "No money was taken. Your cart is saved, so you can pay whenever you're ready.");
+            logFailedPayment(checkoutUser, razorpayOrderId, paymentFailure || "Payment popup closed by customer");
+          }
+        },
+        theme: { color: "#1d3a2a" }
+      });
+      rzp.on("payment.failed", event => {
+        const e = event?.error || {};
+        paymentFailure = e.description && e.description !== "undefined" ? e.description : "Your payment couldn't be completed.";
+        payState.hint = "Payment failed. You can retry inside the Razorpay window or close it to try again.";
+        paintPay();
+      });
+      rzp.open();
+      payState.label = "Waiting for payment…"; paintPay();
+    } catch (error) {
+      console.error("Payment initiation failed:", error);
+      setIdle();
+      showNotice("err", "We couldn't start your payment", error.message || "Please try again in a moment.");
+      if (razorpayOrderId) logFailedPayment(checkoutUser, razorpayOrderId, error.message || "Order creation failure");
     }
+  }
 
-    function escapeInvoiceHtml(value) {
-      return String(value ?? "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
-    }
-
-    function generateInvoicePreview() {
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-      updateTotals();
-      const order = buildOrder();
-      const invoiceDoc = document.implementation.createHTMLDocument("Proforma Invoice - Ermunai Organic");
-      const style = invoiceDoc.createElement("style");
-      style.textContent = [
-        "body { font-family: 'Plus Jakarta Sans', Arial, sans-serif; color: #333; padding: 20px; line-height: 1.5; }",
-        ".container { max-width: 800px; margin: auto; border: 1px solid #ddd; padding: 30px; border-radius: 12px; }",
-        ".header { display: flex; justify-content: space-between; border-bottom: 2px solid #0d631b; padding-bottom: 20px; margin-bottom: 20px; }",
-        ".brand { font-size: 24px; font-weight: bold; color: #0d631b; }",
-        ".invoice-title { font-size: 20px; font-weight: bold; text-transform: uppercase; text-align: right; }",
-        ".meta-details { display: flex; justify-content: space-between; margin-bottom: 30px; gap: 24px; }",
-        "table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }",
-        "th { background-color: #f5f3ee; color: #0d631b; padding: 10px; font-weight: bold; text-align: left; }",
-        "td { padding: 10px; border-bottom: 1px solid #ddd; }",
-        ".totals { float: right; width: 300px; margin-top: 20px; }",
-        ".totals div { display: flex; justify-content: space-between; padding: 5px 0; }",
-        ".grand-total { font-weight: bold; font-size: 18px; color: #0d631b; border-top: 1px solid #ddd; padding-top: 10px; }"
-      ].join("\n");
-      invoiceDoc.head.appendChild(style);
-
-      const rows = order.items.map(item => [
-        "<tr>",
-        `<td>${escapeInvoiceHtml(item.name)}</td>`,
-        `<td style="text-align: center;">${escapeInvoiceHtml(item.qty || 1)}</td>`,
-        `<td style="text-align: right;">${escapeInvoiceHtml(formatCurrency(item.price))}</td>`,
-        `<td style="text-align: right;">${escapeInvoiceHtml(formatCurrency(Number(item.price || 0) * Number(item.qty || 1)))}</td>`,
-        "</tr>"
-      ].join("")).join("");
-
-      invoiceDoc.body.innerHTML = [
-        '<div class="container">',
-        '<div class="header">',
-        '<div class="brand">Ermunai Organic Farm Foods</div>',
-        '<div class="invoice-title">Proforma Invoice</div>',
-        '</div>',
-        '<div class="meta-details">',
-        '<div>',
-        '<strong>Billed To:</strong><br>',
-        `${escapeInvoiceHtml(order.customer.name)}<br>`,
-        `${escapeInvoiceHtml(order.customer.address)}, ${escapeInvoiceHtml(order.customer.city)}<br>`,
-        `${escapeInvoiceHtml(order.customer.state)} - ${escapeInvoiceHtml(order.customer.pin)}<br>`,
-        `Phone: ${escapeInvoiceHtml(order.customer.phone)}`,
-        '</div>',
-        '<div style="text-align: right;">',
-        `<strong>Date Issued:</strong> ${escapeInvoiceHtml(new Date().toLocaleDateString())}<br>`,
-        '<strong>Status:</strong> Draft / Unpaid',
-        '</div>',
-        '</div>',
-        '<table>',
-        '<thead><tr>',
-        '<th>Product Description</th>',
-        '<th style="text-align: center;">Qty</th>',
-        '<th style="text-align: right;">Unit Price</th>',
-        '<th style="text-align: right;">Amount</th>',
-        '</tr></thead>',
-        `<tbody>${rows}</tbody>`,
-        '</table>',
-        '<div class="totals">',
-        `<div><span>Subtotal:</span><span>${escapeInvoiceHtml(formatCurrency(order.subtotal))}</span></div>`,
-        `<div><span>Coupon Discount:</span><span>-${escapeInvoiceHtml(formatCurrency(order.discount))}</span></div>`,
-        `<div><span>Shipping Charge:</span><span>${escapeInvoiceHtml(formatCurrency(order.shipping))}</span></div>`,
-        `<div><span>GST (5%):</span><span>${escapeInvoiceHtml(formatCurrency(order.tax))}</span></div>`,
-        `<div class="grand-total"><span>Grand Total:</span><span>${escapeInvoiceHtml(formatCurrency(order.total))}</span></div>`,
-        '</div>',
-        '<div style="clear: both; margin-top: 40px; font-size: 10px; color: #777;">',
-        '* This is a computer-generated proforma invoice preview for your purchase check.',
-        '</div>',
-        '</div>'
-      ].join("");
-
-      const content = `<!doctype html>${invoiceDoc.documentElement.outerHTML}`;
-      const blob = new Blob([content], { type: "text/html" });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = `Proforma_Invoice_${Date.now()}.html`;
-      link.click();
-    }
-
-    // Set listeners
-    btnPay.addEventListener("click", payNow);
-    document.getElementById("invoicePreview").addEventListener("click", generateInvoicePreview);
-    document.getElementById("deliveryOption").addEventListener("change", updateTotals);
-    form.pin.addEventListener("input", updateTotals);
-
-    // Monitor Auth state
-    onAuthStateChanged(auth, async user => {
-      syncStorefrontAuth(user);
-      currentUser = user;
-      form.email.value = user?.email || "";
-      cartKey = getStorefrontCartKey(currentUser);
-      cart = readStorefrontCart(currentUser);
-      const cartCount = document.getElementById("cartCount");
-      if (cartCount) cartCount.textContent = cart.reduce((sum, item) => sum + Number(item.qty || 1), 0);
-      
-      if (!cart.length) {
-        alert("Your cart is empty.");
-        window.location.href = "shop.html";
-        return;
-      }
-
-      // Pre-fill fields from localStorage first
-      const checkoutPin = localStorage.getItem("checkout_pin") || "";
-      if (checkoutPin) {
-        form.pin.value = checkoutPin;
-      }
-
-      // Fetch user profile from Supabase to populate address form
-      if (user) try {
-        const docRef = doc(db, "users", user.uid);
-        const docSnap = await getDoc(docRef);
-        if (docSnap.exists()) {
-          const udata = docSnap.data();
-          if (udata.displayName) form.name.value = udata.displayName;
-          if (udata.phone) form.phone.value = udata.phone;
-          if (udata.address) form.address.value = udata.address;
-          if (udata.city) form.city.value = udata.city;
-          if (udata.state) form.state.value = udata.state;
-          if (udata.pin) form.pin.value = udata.pin;
-        }
-      } catch (err) {
-        console.warn("Unable to prefill user details:", err);
-      }
-
-      updateTotals();
-      checkoutPage.classList.remove("hidden");
+  /* ---------- Proforma invoice (PDF) ---------- */
+  let jsPdfPromise = null;
+  function loadJsPdf() {
+    if (window.jspdf?.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+    jsPdfPromise ||= new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js";
+      script.onload = () => window.jspdf?.jsPDF ? resolve(window.jspdf.jsPDF) : reject(new Error("PDF library failed to load."));
+      script.onerror = () => { jsPdfPromise = null; reject(new Error("Couldn't load the PDF generator. Check your connection and try again.")); };
+      document.head.appendChild(script);
     });
+    return jsPdfPromise;
+  }
+  async function imageData(src) {
+    try {
+      const blob = await (await fetch(src)).blob();
+      return await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(null); r.readAsDataURL(blob); });
+    } catch { return null; }
+  }
+  async function invoicePreview() {
+    if (!validateForm()) return;
+    const btn = document.getElementById("invoicePreview");
+    const label = btn.innerHTML;
+    btn.disabled = true; btn.classList.add("is-busy-ghost");
+    btn.innerHTML = '<span class="spinner dark" aria-hidden="true"></span><span>Preparing PDF…</span>';
+    try {
+      if (!isProcessing) render();
+      const o = buildOrder();
+      const [JsPDF, logo] = await Promise.all([loadJsPdf(), imageData("images/logo-160.jpg")]);
+      const pdf = new JsPDF({ unit: "pt", format: "a4" });
+      const W = pdf.internal.pageSize.getWidth(), H = pdf.internal.pageSize.getHeight(), M = 44;
+      const forest = [29, 58, 42], muted = [106, 111, 96], line = [230, 224, 207], cream = [243, 234, 211];
+      const rs = n => "Rs. " + Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const today = new Date();
+      const ref = "PF-" + today.toISOString().slice(0, 10).replace(/-/g, "") + "-" + String(Date.now()).slice(-5);
 
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      await signOut(auth);
-      window.location.reload();
-    });
-  </script>
+      // header band
+      pdf.setFillColor(...forest); pdf.rect(0, 0, W, 96, "F");
+      if (logo) { pdf.setFillColor(255, 255, 255); pdf.roundedRect(M, 20, 56, 56, 12, 12, "F"); pdf.addImage(logo, "JPEG", M + 4, 24, 48, 48); }
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFont("helvetica", "bold"); pdf.setFontSize(17); pdf.text("Ermunai Organic Farm Foods", M + 66, 44);
+      pdf.setFont("helvetica", "normal"); pdf.setFontSize(9); pdf.text("Chennai, Tamil Nadu  |  +91 98407 52833  |  ermunaiorganicfarmfoods.com", M + 66, 62);
+      pdf.setFont("helvetica", "bold"); pdf.setFontSize(13); pdf.text("PROFORMA INVOICE", W - M, 44, { align: "right" });
+      pdf.setFont("helvetica", "normal"); pdf.setFontSize(9); pdf.text(ref, W - M, 62, { align: "right" });
+
+      // billed-to + meta
+      let y = 132;
+      pdf.setTextColor(...muted); pdf.setFontSize(8); pdf.setFont("helvetica", "bold");
+      pdf.text("BILLED TO", M, y); pdf.text("DETAILS", W / 2 + 20, y);
+      pdf.setTextColor(31, 35, 28); pdf.setFont("helvetica", "normal"); pdf.setFontSize(10);
+      const c = o.customer;
+      const billed = [c.name, c.address, `${c.city}, ${c.state} - ${c.pin}`, `Phone: ${c.phone}`, c.email ? `Email: ${c.email}` : ""].filter(Boolean)
+        .flatMap(t => pdf.splitTextToSize(t, W / 2 - M - 10));
+      pdf.text(billed, M, y + 16, { lineHeightFactor: 1.45 });
+      const meta = [["Date", today.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })], ["Status", "Draft / Unpaid"],
+        ["Delivery", o.deliveryOption === "express" ? "Express" : "Standard"], ["Payment", "Razorpay (UPI / Cards / Net banking)"]];
+      meta.forEach(([k, v], idx) => {
+        const yy = y + 16 + idx * 15;
+        pdf.setTextColor(...muted); pdf.text(k, W / 2 + 20, yy);
+        pdf.setTextColor(31, 35, 28); pdf.text(v, W - M, yy, { align: "right" });
+      });
+      y += 16 + Math.max(billed.length * 14.5, meta.length * 15) + 22;
+
+      // items table
+      const cols = { item: M + 10, qty: W - M - 190, unit: W - M - 100, amt: W - M - 10 };
+      const header = () => {
+        pdf.setFillColor(...cream); pdf.roundedRect(M, y, W - 2 * M, 26, 4, 4, "F");
+        pdf.setTextColor(...forest); pdf.setFont("helvetica", "bold"); pdf.setFontSize(9);
+        pdf.text("ITEM", cols.item, y + 17); pdf.text("QTY", cols.qty, y + 17, { align: "center" });
+        pdf.text("UNIT PRICE", cols.unit, y + 17, { align: "right" }); pdf.text("AMOUNT", cols.amt, y + 17, { align: "right" });
+        y += 26; pdf.setFont("helvetica", "normal"); pdf.setTextColor(31, 35, 28); pdf.setFontSize(10);
+      };
+      header();
+      for (const item of o.items) {
+        const qty = Number(item.qty || 1), unit = Number(item.price || 0);
+        const name = pdf.splitTextToSize(String(item.name || "Item"), cols.qty - cols.item - 40);
+        const size = sizeOf(item);
+        const rowH = Math.max(28, name.length * 13 + (size ? 12 : 0) + 14);
+        if (y + rowH > H - 200) { pdf.addPage(); y = M; header(); }
+        pdf.setTextColor(31, 35, 28); pdf.text(name, cols.item, y + 17);
+        if (size) { pdf.setFontSize(8.5); pdf.setTextColor(...muted); pdf.text(size, cols.item, y + 17 + name.length * 13); pdf.setFontSize(10); pdf.setTextColor(31, 35, 28); }
+        pdf.text(String(qty), cols.qty, y + 17, { align: "center" });
+        pdf.text(rs(unit), cols.unit, y + 17, { align: "right" });
+        pdf.text(rs(unit * qty), cols.amt, y + 17, { align: "right" });
+        y += rowH; pdf.setDrawColor(...line); pdf.line(M, y, W - M, y);
+      }
+
+      // totals
+      y += 18;
+      const tx = W - M - 230;
+      const rows = [["Subtotal", rs(o.subtotal)], ...(o.discount ? [["Coupon discount", "- " + rs(o.discount)]] : []), ["Shipping", rs(o.shipping)], ["GST (5%)", rs(o.tax)]];
+      pdf.setFontSize(10);
+      rows.forEach(([k, v]) => { pdf.setTextColor(...muted); pdf.text(k, tx, y); pdf.setTextColor(31, 35, 28); pdf.text(v, W - M, y, { align: "right" }); y += 17; });
+      pdf.setFillColor(...forest); pdf.roundedRect(tx - 12, y - 4, W - M - tx + 12, 32, 5, 5, "F");
+      pdf.setTextColor(255, 255, 255); pdf.setFont("helvetica", "bold"); pdf.setFontSize(12);
+      pdf.text("Grand total", tx, y + 16); pdf.text(rs(o.total), W - M - 10, y + 16, { align: "right" });
+
+      // footer
+      pdf.setFont("helvetica", "normal"); pdf.setFontSize(8.5); pdf.setTextColor(...muted);
+      pdf.text(pdf.splitTextToSize("This is a computer-generated proforma invoice for your reference before payment. It is not a tax invoice. Final shipping and taxes are confirmed at payment.", W - 2 * M), M, H - 60);
+      pdf.setTextColor(...forest); pdf.text("Thank you for choosing Ermunai Organic Farm Foods.", M, H - 36);
+
+      pdf.save(`Ermunai_Proforma_Invoice_${ref}.pdf`);
+      toast("Proforma invoice downloaded");
+    } catch (error) {
+      console.error("Invoice PDF failed:", error);
+      showNotice("err", "Couldn't create the invoice PDF", error.message || "Please try again.");
+    } finally {
+      btn.disabled = false; btn.classList.remove("is-busy-ghost"); btn.innerHTML = label;
+    }
+  }
+
+  form.addEventListener("submit", e => { e.preventDefault(); payNow(); });
+  form.deliveryOption.forEach(r => r.addEventListener("change", () => { if (!isProcessing) render(); }));
+  form.pin.addEventListener("input", () => { localStorage.setItem("checkout_pin", form.pin.value.trim()); if (!isProcessing) render(); });
+  window.addEventListener("online", () => { if (notice?.text?.includes("offline")) { notice = null; paintPay(); } });
+  void loadPublicConfig(); // wakes the payment server early so "Pay" responds quickly
+
+  user = await authReady;
+  cartKey = getCartKey();
+  cart = getCart();
+  if (!cart.length) {
+    document.getElementById("coWrap").innerHTML = `<div class="panel empty" style="grid-column:1/-1">${ic("bag")}<h3>Your cart is empty</h3><p style="margin-bottom:1.4rem">Add a few products before checking out.</p><a class="btn btn-primary" href="shop.html">Shop the Harvest ${ic("arrow")}</a></div>`;
+  } else {
+    form.email.value = user?.email || "";
+    const savedPin = localStorage.getItem("checkout_pin"); if (savedPin) form.pin.value = savedPin;
+    render();
+    if (user) try {
+      const snap = await getDoc(doc(db, "users", user.uid));
+      if (snap.exists()) {
+        const u = snap.data();
+        if (u.displayName) form.name.value = u.displayName;
+        for (const k of ["phone", "address", "city", "state", "pin"]) if (u[k]) form[k].value = u[k];
+        render();
+      }
+    } catch (err) { console.warn("Unable to prefill user details:", err); }
+  }
+  window.addEventListener("cartchange", () => { if (!isProcessing) { cart = getCart(); if (cart.length) render(); } });
+</script>
 </body>
 </html>

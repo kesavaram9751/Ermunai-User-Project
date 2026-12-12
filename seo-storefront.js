@@ -46,8 +46,53 @@ const list = (items, link) => "<ul>" + items.map(item =>
   (Number.isFinite(item.price) ? " · ₹" + escape(item.price) : "") + "</li>"
 ).join("") + "</ul>";
 
-function createStorefrontSeo({ supabaseUrl, publicKey, fetchData = fetch, loadTemplate = file => fs.readFile(path.join(__dirname, file), "utf8") }) {
+const readTemplateFromDisk = file => fs.readFile(path.join(__dirname, file), "utf8");
+
+function createStorefrontSeo({
+  supabaseUrl,
+  publicKey,
+  fetchData = fetch,
+  loadTemplate = readTemplateFromDisk,
+  cacheMs = 60 * 1000,
+  staleMs = 10 * 60 * 1000
+}) {
+  // Catalogue cache: rows are reused for cacheMs; between cacheMs and staleMs the cached copy is served
+  // immediately while a background refresh runs. Failures are never cached.
+  const cache = new Map();
+
+  function cachedRows(table, filter = "") {
+    const key = table + filter;
+    const entry = cache.get(key);
+    const age = entry ? Date.now() - entry.at : Infinity;
+    const refresh = () => {
+      if (entry?.pending) return entry.pending;
+      const pending = fetchRows(table, filter).then(
+        result => { cache.set(key, { at: Date.now(), rows: result }); return result; },
+        error => { if (cache.get(key)?.pending === pending) cache.set(key, { ...cache.get(key), pending: null }); throw error; }
+      );
+      cache.set(key, { ...(entry || { at: 0 }), pending });
+      return pending;
+    };
+    if (entry?.rows && age < cacheMs) return Promise.resolve(entry.rows);
+    if (entry?.rows && age < staleMs) {
+      refresh().catch(() => {});
+      return Promise.resolve(entry.rows);
+    }
+    return refresh();
+  }
+
+  const templates = new Map();
+  const template = file => {
+    if (loadTemplate !== readTemplateFromDisk) return loadTemplate(file);
+    if (!templates.has(file)) templates.set(file, loadTemplate(file).catch(error => { templates.delete(file); throw error; }));
+    return templates.get(file);
+  };
+
   async function rows(table, filter = "") {
+    return cacheMs > 0 ? cachedRows(table, filter) : fetchRows(table, filter);
+  }
+
+  async function fetchRows(table, filter = "") {
     const result = [];
     for (let offset = 0; ; offset += 500) {
       const response = await fetchData(
@@ -246,7 +291,7 @@ function createStorefrontSeo({ supabaseUrl, publicKey, fetchData = fetch, loadTe
       tags += structured.map(schema).join("");
       const state = { ...routeState, managed: true, alt: cfg.alt, analytics: global.analytics };
       tags += "<script>window.storefrontSeo=" + JSON.stringify(state).replace(/</g, "\\u003c") + "</script>";
-      let html = (await loadTemplate(file))
+      let html = (await template(file))
         .replace(/<title>[\s\S]*?<\/title>|<link\s+rel="canonical"[^>]*>|<meta\s+(?:name|property)="(?:description|robots|og:[^"]+|twitter:[^"]+)"[^>]*>/gi, "")
         .replace(/<head>/i, () => '<head><base href="/">' + tags);
       html = html.replace(/href="(?:\.\/)?([^"#?]+\.html)"/g, (link, file) => {

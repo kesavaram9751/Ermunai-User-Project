@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farm Stories & Recipes | Ermunai Organic Farm Foods</title>
+<meta name="description" content="Recipes and farm stories using Ermunai millet mixes, podis and soups.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="recipes">
+<section class="page-hero has-bg" data-bg="heroSpread" data-w="1800">
+  <div class="wrap">
+    <div class="crumbs fade-up"><a href="index.html">Home</a> / <span>Recipes</span></div>
+    <h1 class="fade-up d1">Farm Stories &amp; <em class="hl">Recipes</em></h1>
+    <p class="fade-up d2">Simple, wholesome ways to cook with our mixes, podis and soups — plus stories from the fields behind them.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="recipes" id="recipeGrid"></div>
+  </div>
+</section>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+const R=[
+ ["Breakfast","Crispy Millet Adai with Avial","15 min","dosaTray","multi-millet-adai"],
+ ["Wellness","Monsoon Murungai Soup Bowl","5 min","soupGreen","murungai-soup"],
+ ["Heritage","Karuppu Kavuni Puttu, Two Ways","20 min","porridgePurple","karuppu-kavuni-puttu"],
+ ["Comfort","Podi Idli with Gingelly Oil","3 min","idliPodi","karuveppilai-podi"],
+ ["Summer","Village-style Kambu Koozh","10 min","porridgeBrown","kambu-koozh"],
+ ["Kids","Sathu Maavu Porridge for Little Ones","7 min","oatmeal","sathu-maavu"]
+];
+document.getElementById("recipeGrid").innerHTML=R.map((r,i)=>`<a href="product.html?id=${r[4]}" class="rcard rv" style="transition-delay:${(i%3)*.1}s"><div class="rcard-media">${photoHTML(r[3],{w:600,alt:r[1]})}<span class="time">${r[2]}</span></div><div class="rcard-body"><small>${r[0]}</small><h3>${r[1]}</h3><p>Made with ${PRODUCTS.find(p=>p.id===r[4]).name}. Tap to shop the ingredient.</p></div></a>`).join("");
+observeRv&&observeRv();
+</script>
+</body>
+</html>
