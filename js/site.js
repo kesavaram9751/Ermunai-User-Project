@@ -312,8 +312,11 @@ function weightG(item) {
   if (t === "kg" || t === "l" || t === "lt") return v * 1000;
   return 250;
 }
+// Test PIN code with ₹0 shipping (keep in sync with FREE_SHIPPING_TEST_PINS in checkout-quote.js).
+const FREE_SHIPPING_TEST_PINS = ["123456"];
 export function shippingFor(pin, items, express = false) {
   if (!/^\d{6}$/.test(pin || "") || !items.length) return 0;
+  if (FREE_SHIPPING_TEST_PINS.includes(pin)) return 0;
   const region = /^60/.test(pin) ? 50 : /^[56]/.test(pin) ? 70 : 100;
   const weight = items.reduce((s, i) => s + weightG(i) * Number(i.qty || 1), 0);
   const extra = weight > 2000 ? 100 : weight > 1000 ? 60 : weight > 500 ? 30 : 0;

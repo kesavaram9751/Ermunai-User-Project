@@ -32,9 +32,9 @@
   </form></div>
 </section>
 </main>
-<script type="module" src="./js/site.js?v=20261212"></script>
+<script type="module" src="./js/site.js?v=20261213"></script>
 <script type="module">
-  import { auth, db } from "./js/site.js?v=20261212";
+  import { auth, db } from "./js/site.js?v=20261213";
   import { createUserWithEmailAndPassword, onAuthStateChanged, doc, setDoc } from "./js/supabase-compat.js?v=20261211";
   const raw = new URLSearchParams(location.search).get("redirect") || "";
   const redirectTo = /^[a-z0-9][\w\-./?=&%#]*$/i.test(raw) && !raw.includes("//") ? raw : "index.html";

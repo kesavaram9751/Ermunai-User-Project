@@ -1,5 +1,8 @@
 const crypto = require("node:crypto");
 
+/** Test PIN code with ₹0 shipping (keep in sync with FREE_SHIPPING_TEST_PINS in js/site.js). */
+const FREE_SHIPPING_TEST_PINS = ["123456"];
+
 function buildCheckoutQuote(cart, catalog, { pin, coupon, deliveryOption }) {
   if (!/^\d{6}$/.test(pin || "") || !Array.isArray(cart) || !cart.length || cart.length > 50) return null;
   const products = new Map(catalog.map(product => [product.id, product]));
@@ -32,7 +35,7 @@ function buildCheckoutQuote(cart, catalog, { pin, coupon, deliveryOption }) {
   }
   subtotal /= 100;
   const discount = coupon === "FARM10" ? Math.min(35, subtotal) : 0;
-  const shipping = (/^60/.test(pin) ? 50 : /^[56]/.test(pin) ? 70 : 100) +
+  const shipping = FREE_SHIPPING_TEST_PINS.includes(pin) ? 0 : (/^60/.test(pin) ? 50 : /^[56]/.test(pin) ? 70 : 100) +
     (weight > 2000 ? 100 : weight > 1000 ? 60 : weight > 500 ? 30 : 0) +
     (deliveryOption === "express" ? 50 : 0);
   const tax = Math.round(subtotal * 0.05);
@@ -64,4 +67,4 @@ function signCheckoutQuoteSignature(payload, secret) {
   return Buffer.from(crypto.createHmac("sha256", secret).update("checkout:" + payload).digest("base64url"));
 }
 
-module.exports = { buildCheckoutQuote, signCheckoutQuote, readCheckoutQuote };
+module.exports = { buildCheckoutQuote, signCheckoutQuote, readCheckoutQuote, FREE_SHIPPING_TEST_PINS };

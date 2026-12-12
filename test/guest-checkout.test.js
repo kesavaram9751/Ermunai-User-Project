@@ -114,3 +114,12 @@ test("guest and account payments persist with the correct ownership and require 
   assert.equal((await call("/create-order", { customer, cart: [] }, "Bearer invalid")).code, 401);
   assert.equal((await call("/my-orders", {})).code, 401);
 });
+
+test("PIN 123456 gets zero shipping; other PINs are charged normally", () => {
+  const catalog = [product];
+  const cart = [{ id: product.id, qty: 1 }];
+  assert.equal(buildCheckoutQuote(cart, catalog, { pin: "123456" }).shipping, 0);
+  assert.equal(buildCheckoutQuote(cart, catalog, { pin: "123456", deliveryOption: "express" }).shipping, 0);
+  assert.equal(buildCheckoutQuote(cart, catalog, { pin: "123457" }).shipping, 100);
+  assert.equal(buildCheckoutQuote(cart, catalog, { pin: "600001" }).shipping, 50);
+});
