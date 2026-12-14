@@ -10,54 +10,88 @@
   <link rel="preconnect" href="https://svbsrgxqgzuibrrsywix.supabase.co" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://images.unsplash.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/site.css?v=20261213">
+  <link rel="stylesheet" href="./css/site.css?v=20261216">
 </head>
-<body data-page="checkout" data-nav="shop">
+<body data-page="checkout" data-nav="shop" class="co-page">
 <main>
-<section class="page-hero" style="padding:3.5rem 0 2.5rem">
+<section class="co-head">
   <div class="wrap">
-    <div class="crumbs fade-up"><a href="index.html">Home</a> / <a href="cart.html">Cart</a> / <span>Checkout</span></div>
-    <h1 class="fade-up d1">Checkout</h1>
+    <div class="co-head-top">
+      <a class="co-back" href="cart.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back to cart</a>
+      <span class="co-secure" data-co-ic="lock">Secure checkout</span>
+    </div>
+    <h1>Checkout</h1>
+    <p class="co-sub">Four quick steps and your order is on its way.</p>
+    <div class="co-flow-wrap">
+      <ol class="co-flow" id="coFlow" aria-label="Checkout progress">
+        <li class="done"><a href="cart.html"><i data-co-ic="bag"></i><span>Cart</span></a></li>
+        <li data-step="contact"><a href="#stepContact"><i data-co-ic="user"></i><span>Contact</span></a></li>
+        <li data-step="address"><a href="#stepAddress"><i data-co-ic="pin"></i><span>Address</span></a></li>
+        <li data-step="delivery"><a href="#stepDelivery"><i data-co-ic="truck"></i><span>Delivery</span></a></li>
+        <li data-step="payment"><a href="#stepPayment"><i data-co-ic="lock"></i><span>Payment</span></a></li>
+      </ol>
+      <div class="co-flow-bar" aria-hidden="true"><span id="coFlowFill"></span></div>
+      <p class="co-flow-note" id="coFlowNote" aria-live="polite"></p>
+    </div>
   </div>
 </section>
-<section style="padding-top:3rem">
+<section class="co-body">
   <div class="wrap">
-    <div class="stepper"><span class="on"><i>1</i>Cart</span><hr><span class="on"><i>2</i>Details &amp; Payment</span><hr><span><i>3</i>Confirmation</span></div>
-    <div class="cart-layout" id="coWrap">
-      <form id="coForm" class="panel" novalidate>
-        <h3>Contact</h3>
-        <div class="form-grid">
-          <div class="field-l"><label for="name">Full name</label><input class="inp" id="name" name="name" required autocomplete="name" placeholder="Your name"></div>
-          <div class="field-l"><label for="phone">Mobile (WhatsApp)</label><input class="inp" id="phone" name="phone" required type="tel" autocomplete="tel" pattern="[0-9+ ]{10,15}" placeholder="10-digit mobile"></div>
-          <div class="field-l full"><label for="email">Email</label><input class="inp" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
-        </div>
-        <h3 style="margin-top:2rem">Delivery address</h3>
-        <div class="form-grid">
-          <div class="field-l full"><label for="address">Address</label><input class="inp" id="address" name="address" required autocomplete="street-address" placeholder="House no, street, area, landmark"></div>
-          <div class="field-l"><label for="city">City</label><input class="inp" id="city" name="city" required autocomplete="address-level2" placeholder="City"></div>
-          <div class="field-l"><label for="pin">PIN code</label><input class="inp" id="pin" name="pin" required pattern="[0-9]{6}" maxlength="6" inputmode="numeric" autocomplete="postal-code" placeholder="6-digit PIN"></div>
-          <div class="field-l full"><label for="state">State</label><input class="inp" id="state" name="state" required list="stateList" autocomplete="address-level1" placeholder="Tamil Nadu">
-            <datalist id="stateList"><option>Tamil Nadu</option><option>Karnataka</option><option>Kerala</option><option>Andhra Pradesh</option><option>Telangana</option><option>Puducherry</option><option>Maharashtra</option><option>Delhi</option><option>Gujarat</option><option>West Bengal</option></datalist></div>
-        </div>
-        <h3 style="margin-top:2rem">Delivery</h3>
-        <div class="paym">
-          <label><input type="radio" name="deliveryOption" value="standard" checked><div>Standard delivery<small>3–7 business days · shipping based on PIN code &amp; weight</small></div></label>
-          <label><input type="radio" name="deliveryOption" value="express"><div>Express delivery<small>+₹50 · faster dispatch</small></div></label>
-        </div>
-        <h3 style="margin-top:2rem">Payment</h3>
-        <div class="paym">
-          <label><input type="radio" name="pay" checked><div>UPI / Cards / Net banking / Wallets<small>Secure payment via Razorpay</small></div></label>
-        </div>
+    <div class="cart-layout co-layout" id="coWrap">
+      <form id="coForm" class="co-form" novalidate>
+        <section class="co-step" id="stepContact" data-step="contact" aria-labelledby="hContact">
+          <header class="co-step-h"><i class="co-badge" data-co-ic="user"></i><div><small>Step 1 of 4</small><h2 id="hContact">Contact details</h2><p>Order updates are sent on WhatsApp &amp; email.</p></div><em class="co-ok">Done</em></header>
+          <div class="form-grid">
+            <div class="field-l"><label for="name">Full name <b class="req" aria-hidden="true">*</b></label><input class="inp" id="name" name="name" required autocomplete="name" placeholder="Your name"></div>
+            <div class="field-l"><label for="phone">Mobile number (WhatsApp) <b class="req" aria-hidden="true">*</b></label><input class="inp" id="phone" name="phone" required type="tel" autocomplete="tel" pattern="[0-9+ ]{10,15}" placeholder="10-digit mobile"></div>
+            <div class="field-l full"><label for="email">Email <span class="opt">(optional)</span></label><input class="inp" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+          </div>
+        </section>
+        <section class="co-step" id="stepAddress" data-step="address" aria-labelledby="hAddress">
+          <header class="co-step-h"><i class="co-badge" data-co-ic="pin"></i><div><small>Step 2 of 4</small><h2 id="hAddress">Delivery address</h2><p>Where should we deliver your order?</p></div><em class="co-ok">Done</em></header>
+          <div class="form-grid">
+            <div class="field-l full"><label for="address">Address <b class="req" aria-hidden="true">*</b></label><input class="inp" id="address" name="address" required autocomplete="street-address" placeholder="House no, street, area, landmark"></div>
+            <div class="field-l"><label for="city">City <b class="req" aria-hidden="true">*</b></label><input class="inp" id="city" name="city" required autocomplete="address-level2" placeholder="City"></div>
+            <div class="field-l"><label for="pin">PIN code <b class="req" aria-hidden="true">*</b></label><input class="inp" id="pin" name="pin" required pattern="[0-9]{6}" maxlength="6" inputmode="numeric" autocomplete="postal-code" placeholder="6-digit PIN"></div>
+            <div class="field-l full"><label for="state">State <b class="req" aria-hidden="true">*</b></label><input class="inp" id="state" name="state" required list="stateList" autocomplete="address-level1" placeholder="Tamil Nadu">
+              <datalist id="stateList"><option>Tamil Nadu</option><option>Karnataka</option><option>Kerala</option><option>Andhra Pradesh</option><option>Telangana</option><option>Puducherry</option><option>Maharashtra</option><option>Delhi</option><option>Gujarat</option><option>West Bengal</option></datalist></div>
+          </div>
+        </section>
+        <section class="co-step" id="stepDelivery" data-step="delivery" aria-labelledby="hDelivery">
+          <header class="co-step-h"><i class="co-badge" data-co-ic="truck"></i><div><small>Step 3 of 4</small><h2 id="hDelivery">Delivery method</h2><p>Shipping is based on your PIN code and parcel weight.</p></div><em class="co-ok">Done</em></header>
+          <div class="co-options" role="radiogroup" aria-labelledby="hDelivery">
+            <label class="co-opt"><input type="radio" name="deliveryOption" value="standard" checked><span class="co-opt-body"><b>Standard delivery</b><small>3–7 business days</small></span><span class="co-opt-price" data-ship="standard">—</span></label>
+            <label class="co-opt"><input type="radio" name="deliveryOption" value="express"><span class="co-opt-body"><b>Express delivery</b><small>Priority dispatch · faster arrival</small></span><span class="co-opt-price" data-ship="express">—</span></label>
+          </div>
+        </section>
+        <section class="co-step" id="stepPayment" data-step="payment" aria-labelledby="hPayment">
+          <header class="co-step-h"><i class="co-badge" data-co-ic="lock"></i><div><small>Step 4 of 4</small><h2 id="hPayment">Payment</h2><p>You'll complete the payment in a secure Razorpay window.</p></div></header>
+          <div class="co-options">
+            <label class="co-opt"><input type="radio" name="pay" checked><span class="co-opt-body"><b>Pay online</b><small>UPI · Cards · Net banking · Wallets</small></span><span class="co-methods" aria-hidden="true"><span>UPI</span><span>VISA</span><span>RuPay</span></span></label>
+          </div>
+          <ul class="co-trust">
+            <li data-co-ic="shield">256-bit encrypted payment</li>
+            <li data-co-ic="truck">Dispatched within 24–48 hrs</li>
+            <li data-co-ic="phone">WhatsApp support</li>
+          </ul>
+        </section>
       </form>
-      <div class="panel summary" id="coSummary"><div class="skel" style="aspect-ratio:auto;height:18rem"></div></div>
+      <aside class="panel summary co-summary" id="coSummary" aria-label="Order summary"><div class="skel" style="aspect-ratio:auto;height:18rem"></div></aside>
     </div>
   </div>
 </section>
 </main>
-<script type="module" src="./js/site.js?v=20261213"></script>
+<div class="co-paybar" id="coPayBar" hidden>
+  <p class="co-paybar-hint" id="payHintBar" aria-live="polite"></p>
+  <div class="co-paybar-row">
+    <button type="button" class="co-paybar-sum" id="coBarSum" aria-controls="coSummary"><small>Total</small><b id="coBarTotal">₹0</b><span>View summary</span></button>
+    <button type="button" class="btn btn-primary pay-btn" id="btnPayBar"></button>
+  </div>
+</div>
+<script type="module" src="./js/site.js?v=20261216"></script>
 <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
 <script type="module">
-  import { db, auth, authReady, getCart, getCartKey, totals, summaryRows, money, esc, ic, thumb, trackStorefront, toast } from "./js/site.js?v=20261213";
+  import { db, auth, authReady, getCart, getCartKey, totals, summaryRows, money, esc, ic, thumb, trackStorefront, toast } from "./js/site.js?v=20261216";
   import { doc, getDoc, setDoc } from "./js/supabase-compat.js?v=20261211";
 
   const API_BASE_URLS = (location.hostname === "127.0.0.1" || location.hostname === "localhost")
@@ -95,36 +129,87 @@
   function render() {
     const pin = form.pin.value.trim();
     q = totals(cart, { pin, coupon: coupon(), express: deliveryOption() === "express" });
-    drawSummary(/^\d{6}$/.test(pin));
+    const pinOk = /^\d{6}$/.test(pin);
+    form.querySelectorAll("[data-ship]").forEach(el => {
+      const ship = totals(cart, { pin, express: el.dataset.ship === "express" }).shipping;
+      el.textContent = !pinOk ? (el.dataset.ship === "express" ? "+₹50" : "Enter PIN") : ship ? money(ship) : "FREE";
+      el.classList.toggle("muted", !pinOk);
+    });
+    drawSummary(pinOk);
   }
   function drawSummary(pinEntered) {
-    box.innerHTML = `<h3>Order Summary</h3><div class="mini">${cart.map(i => `<div class="ci">${thumb({ ...i, img: i.image, cat: i.category, size: sizeOf(i) })}<span class="q">${Number(i.qty || 1)}</span><div><b>${esc(i.name)}</b><small>${esc(sizeOf(i))}</small></div><div class="price">${money(Number(i.price || 0) * Number(i.qty || 1))}</div></div>`).join("")}</div>
-      ${summaryRows(q, { pinEntered, coupon: coupon() })}
+    const count = cart.reduce((n, i) => n + Number(i.qty || 1), 0);
+    box.innerHTML = `<div class="co-sum-h"><h3>Order summary</h3><a href="cart.html">Edit cart</a></div>
+      <p class="co-sum-count">${count} item${count === 1 ? "" : "s"}</p>
+      <div class="mini co-items">${cart.map(i => `<div class="ci">${thumb({ ...i, img: i.image, cat: i.category, size: sizeOf(i) })}<span class="q">${Number(i.qty || 1)}</span><div><b>${esc(i.name)}</b><small>${esc(sizeOf(i))}</small></div><div class="price">${money(Number(i.price || 0) * Number(i.qty || 1))}</div></div>`).join("")}</div>
+      <div class="co-sum-rows">${summaryRows(q, { pinEntered, coupon: coupon() })}</div>
       <div id="payNotice" aria-live="polite"></div>
-      <button class="btn btn-primary btn-block pay-btn" style="margin-top:1.2rem" type="button" id="btnPay"></button>
+      <button class="btn btn-primary btn-block pay-btn co-pay-main" type="button" id="btnPay"></button>
       <p class="pay-hint" id="payHint" aria-live="polite"></p>
-      <button class="btn btn-ghost btn-block" style="margin-top:.6rem" type="button" id="invoicePreview"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Download proforma invoice (PDF)</span></button>
-      <div class="secure">${ic("lock")} Secure payments via Razorpay · UPI, cards, net banking &amp; wallets</div>`;
+      <button class="btn btn-ghost btn-block co-invoice" type="button" id="invoicePreview"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Download proforma invoice (PDF)</span></button>
+      <div class="secure">${ic("lock")} Secure payments via Razorpay</div>`;
     document.getElementById("btnPay").onclick = payNow;
     document.getElementById("invoicePreview").onclick = invoicePreview;
     paintPay();
   }
   function paintPay() {
-    const b = document.getElementById("btnPay");
-    if (b) {
-      const idle = retryOrderSave ? "Retry saving my order" : `Pay ${money(q.total)} securely`;
+    const idle = retryOrderSave ? "Retry saving my order" : `Pay ${money(q.total)} securely`;
+    for (const b of [document.getElementById("btnPay"), document.getElementById("btnPayBar")]) {
+      if (!b) continue;
       b.disabled = payState.busy;
       b.classList.toggle("is-busy", payState.busy);
       b.setAttribute("aria-busy", String(payState.busy));
       b.innerHTML = payState.busy
         ? `<span class="spinner" aria-hidden="true"></span><span>${esc(payState.label)}</span>`
-        : `${ic("lock")}<span>${esc(idle)}</span>`;
+        : `${ic("lock")}<span>${esc(b.id === "btnPayBar" && !retryOrderSave ? `Pay ${money(q.total)}` : idle)}</span>`;
     }
     const h = document.getElementById("payHint");
     if (h) h.textContent = payState.busy ? payState.hint : "";
+    const hb = document.getElementById("payHintBar");
+    if (hb) { hb.textContent = payState.busy ? (payState.hint || payState.label) : (notice?.type === "err" || notice?.type === "warn" ? notice.title : ""); hb.classList.toggle("err", !payState.busy && notice?.type === "err"); }
+    const bt = document.getElementById("coBarTotal");
+    if (bt) bt.textContent = money(q.total);
     const n = document.getElementById("payNotice");
     if (n) n.innerHTML = notice ? `<div class="pay-alert ${notice.type}" role="${notice.type === "err" ? "alert" : "status"}">
       <b>${esc(notice.title)}</b>${notice.text ? `<span>${esc(notice.text)}</span>` : ""}${notice.html || ""}</div>` : "";
+    updateFlow();
+  }
+
+  /* ---------- Flow indicator ---------- */
+  const STEP_FIELDS = { contact: ["name", "phone", "email"], address: ["address", "city", "pin", "state"] };
+  const STEP_ORDER = ["contact", "address", "delivery", "payment"];
+  const STEP_NEXT = { contact: "Add your contact details", address: "Add your delivery address", delivery: "Choose a delivery method", payment: "" };
+  const phoneDigits = v => v.replace(/\D/g, "").replace(/^(?:91|0)(?=\d{10}$)/, "");
+  function fieldOk(input) {
+    const v = input.value.trim();
+    let ok = input.checkValidity();
+    if (input.name === "phone" && v) ok = ok && phoneDigits(v).length === 10;
+    return ok;
+  }
+  function updateFlow() {
+    const done = {};
+    for (const [step, names] of Object.entries(STEP_FIELDS)) done[step] = names.every(n => fieldOk(form[n]));
+    done.delivery = done.contact && done.address;
+    done.payment = false;
+    const current = STEP_ORDER.find(step => !done[step]) || "payment";
+    document.querySelectorAll("#coFlow li[data-step]").forEach(li => {
+      const step = li.dataset.step;
+      li.classList.toggle("done", !!done[step]);
+      li.classList.toggle("current", step === current);
+      const a = li.querySelector("a");
+      if (step === current) a.setAttribute("aria-current", "step"); else a.removeAttribute("aria-current");
+    });
+    form.querySelectorAll(".co-step").forEach(sec => {
+      sec.classList.toggle("is-done", !!done[sec.dataset.step]);
+      sec.classList.toggle("is-current", sec.dataset.step === current);
+    });
+    const finished = STEP_ORDER.filter(step => done[step]).length;
+    const fill = document.getElementById("coFlowFill");
+    if (fill) fill.style.width = `${(Math.min(finished + 1, STEP_ORDER.length) / STEP_ORDER.length) * 100}%`;
+    const note = document.getElementById("coFlowNote");
+    if (note) note.innerHTML = current === "payment"
+      ? `${ic("check")}<span>All set. Review your order and pay <b>${esc(money(q.total))}</b>.</span>`
+      : `<span>Next: <b>${esc(STEP_NEXT[current])}</b></span>`;
   }
   function setBusy(label, hint = "") {
     isProcessing = true; payState = { label, busy: true, hint }; form.classList.add("is-locked"); paintPay();
@@ -158,7 +243,7 @@
   function validateField(input) {
     const value = input.value.trim();
     let bad = !input.checkValidity();
-    if (input.name === "phone" && value) bad = bad || value.replace(/\D/g, "").replace(/^(?:91|0)(?=\d{10}$)/, "").length !== 10;
+    if (input.name === "phone" && value) bad = bad || phoneDigits(value).length !== 10;
     fieldError(input, bad ? (FIELD_MESSAGES[input.name] || input.validationMessage) : "");
     return !bad;
   }
@@ -176,7 +261,7 @@
   }
   form.querySelectorAll(".inp").forEach(input => {
     input.addEventListener("blur", () => { if (input.value.trim() || input.classList.contains("invalid")) validateField(input); });
-    input.addEventListener("input", () => { if (input.classList.contains("invalid")) validateField(input); });
+    input.addEventListener("input", () => { if (input.classList.contains("invalid")) validateField(input); updateFlow(); });
   });
 
   /* ---------- Razorpay script ---------- */
@@ -431,6 +516,15 @@
   }
 
   form.addEventListener("submit", e => { e.preventDefault(); payNow(); });
+  document.getElementById("btnPayBar").onclick = payNow;
+  document.getElementById("coBarSum").onclick = () => box.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.querySelectorAll("[data-co-ic]").forEach(el => el.insertAdjacentHTML("afterbegin", ic(el.dataset.coIc)));
+  document.querySelectorAll('#coFlow a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute("href"));
+    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => target?.querySelector("input:not([type=radio])")?.focus({ preventScroll: true }), 400);
+  }));
   form.deliveryOption.forEach(r => r.addEventListener("change", () => { if (!isProcessing) render(); }));
   form.pin.addEventListener("input", () => { localStorage.setItem("checkout_pin", form.pin.value.trim()); if (!isProcessing) render(); });
   window.addEventListener("online", () => { if (notice?.text?.includes("offline")) { notice = null; paintPay(); } });
@@ -440,11 +534,13 @@
   cartKey = getCartKey();
   cart = getCart();
   if (!cart.length) {
+    document.getElementById("coFlow").closest(".co-flow-wrap").hidden = true;
     document.getElementById("coWrap").innerHTML = `<div class="panel empty" style="grid-column:1/-1">${ic("bag")}<h3>Your cart is empty</h3><p style="margin-bottom:1.4rem">Add a few products before checking out.</p><a class="btn btn-primary" href="shop.html">Shop the Harvest ${ic("arrow")}</a></div>`;
   } else {
     form.email.value = user?.email || "";
     const savedPin = localStorage.getItem("checkout_pin"); if (savedPin) form.pin.value = savedPin;
     render();
+    document.getElementById("coPayBar").hidden = false;
     if (user) try {
       const snap = await getDoc(doc(db, "users", user.uid));
       if (snap.exists()) {

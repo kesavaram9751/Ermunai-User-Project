@@ -55,7 +55,8 @@ from (
     ('settings'),
     ('analytics'),
     ('newsletter'),
-    ('refundRequests')
+    ('refundRequests'),
+    ('clients')
 ) as tables(name);
 
 create index if not exists idx_products_category on public.products ((data->>'category'));
@@ -258,5 +259,11 @@ drop policy if exists "admin manage refunds" on public."refundRequests";
 create policy "admin manage refunds" on public."refundRequests"
 for all using (public.has_admin_role(array['Super Admin','Admin','Support Staff']))
 with check (public.has_admin_role(array['Super Admin','Admin','Support Staff']));
+
+-- Checkout clients: written only by the server (service role); admins can read/manage.
+drop policy if exists "admin manage clients" on public.clients;
+create policy "admin manage clients" on public.clients
+for all using (public.has_admin_role(array['Super Admin','Admin','Support Staff','Marketing Team']))
+with check (public.has_admin_role(array['Super Admin','Admin','Support Staff','Marketing Team']));
 
 drop function if exists public.create_json_table(text);

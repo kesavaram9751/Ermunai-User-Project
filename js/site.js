@@ -670,7 +670,9 @@ async function product() {
     document.title = `${p.name} | Ermunai Organic Farm Foods`;
     const md = $('meta[name="description"]'); if (md && p.desc) md.content = p.desc.slice(0, 160);
   }
-  $("#crumbCat").textContent = cat.name; $("#crumbCat").href = shopHref(cat.id); $("#crumbName").textContent = p.name;
+  const crumbCat = $("#crumbCat"), crumbName = $("#crumbName");
+  if (crumbCat) { crumbCat.textContent = cat.name; crumbCat.href = shopHref(cat.id); }
+  if (crumbName) crumbName.textContent = p.name;
   const gal = p.images.map(src => ({ src }));
   if (gal.length < 2) gal.push({ pack: true });
   const showG = i => {
@@ -709,6 +711,19 @@ async function product() {
   $("#qp").onclick = () => { qty = Math.min(Math.max(1, p.stock), qty + 1); upd(); };
   $("#addBtn").onclick = () => addToCart(p.id, qty);
   $("#buyBtn").onclick = () => { const inCart = getCart().some(i => i.id === p.id && !i.variantName); if (inCart || addToCart(p.id, qty)) location.href = "checkout.html"; };
+  // Floating buy bar: always on mobile, on desktop once the main buttons scroll out of view.
+  $(".pd-buybar")?.remove();
+  document.body.insertAdjacentHTML("beforeend", `<div class="pd-buybar" role="region" aria-label="Quick buy">
+    <div class="pd-buybar-in"><div class="pd-buybar-info"><b>${esc(p.name)}</b><span>${money(p.price)}${p.mrp > p.price ? ` <s>${money(p.mrp)}</s>` : ""}</span></div>
+    <button class="btn btn-ghost pd-buybar-add" type="button" ${sold ? "disabled" : ""} aria-label="Add to cart">${ic("bag")}<span>Add</span></button>
+    <button class="btn btn-gold pd-buybar-buy" type="button" ${sold ? "disabled" : ""}>${sold ? "Sold out" : "Buy now"}</button></div></div>`);
+  document.body.classList.add("has-buybar");
+  $(".pd-buybar-add").onclick = () => $("#addBtn").click();
+  $(".pd-buybar-buy").onclick = () => $("#buyBtn").click();
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => $(".pd-buybar")?.classList.toggle("off", e.isIntersecting || e.boundingClientRect.top > innerHeight))
+      .observe($(".buy-row"));
+  }
   $("#pinBtn").onclick = () => {
     const v = $("#pin").value.trim(), m = $("#pinMsg");
     if (!/^\d{6}$/.test(v)) { m.style.color = "var(--chilli)"; m.textContent = "Please enter a valid 6-digit PIN code."; return; }

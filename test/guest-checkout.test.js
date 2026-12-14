@@ -32,7 +32,7 @@ test("checkout tokens reject edits and expired quotes", () => {
 
 function checkoutHarness() {
   const routes = new Map();
-  const records = { products: new Map([[product.id, product]]), orders: new Map(), payments: new Map() };
+  const records = { products: new Map([[product.id, product]]), orders: new Map(), payments: new Map(), clients: new Map() };
   const gateway = new Map();
   const application = {
     use() {}, disable() {}, listen() {},
@@ -122,4 +122,30 @@ test("PIN 123456 gets zero shipping; other PINs are charged normally", () => {
   assert.equal(buildCheckoutQuote(cart, catalog, { pin: "123456", deliveryOption: "express" }).shipping, 0);
   assert.equal(buildCheckoutQuote(cart, catalog, { pin: "123457" }).shipping, 100);
   assert.equal(buildCheckoutQuote(cart, catalog, { pin: "600001" }).shipping, 50);
+});
+
+test("checkout captures the form as a client and marks them a customer once paid", async () => {
+  const { call, records } = checkoutHarness();
+  const create = await call("/create-order", { customer, cart: [{ id: product.id, qty: 2 }] });
+  assert.equal(create.code, 200);
+  await new Promise(resolve => setTimeout(resolve, 10));
+  const [clientId, started] = [...records.clients.entries()][0];
+  assert.match(clientId, /^ph_\d{10}$/);
+  assert.equal(started.name, customer.name);
+  assert.equal(started.pin, customer.pin);
+  assert.equal(started.status, "Checkout started");
+  assert.equal(started.checkoutCount, 1);
+  assert.equal(started.lastCart.items[0].quantity, 2);
+
+  const orderId = create.data.id;
+  const paymentId = orderId.replace("order_", "pay_");
+  const signature = crypto.createHmac("sha256", secret).update(orderId + "|" + paymentId).digest("hex");
+  const body = { checkoutToken: create.data.checkoutToken, orderData: { customer, order_id: orderId, payment_id: paymentId, signature } };
+  assert.equal((await call("/save-order", body)).code, 200);
+  assert.equal((await call("/save-order", body)).code, 200);
+  const paid = records.clients.get(clientId);
+  assert.equal(paid.status, "Customer");
+  assert.equal(paid.paidOrders, 1);
+  assert.deepEqual(paid.orderIds, [orderId]);
+  assert.equal(paid.totalSpent, create.data.total);
 });

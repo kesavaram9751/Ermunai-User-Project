@@ -250,6 +250,56 @@ function deliveryDetails(customer) {
   return details;
 }
 
+function clientIdFor(phone) {
+  let digits = String(phone || "").replace(/\D/g, "");
+  if (digits.length > 10 && digits.startsWith("91")) digits = digits.slice(2);
+  if (digits.length > 10 && digits.startsWith("0")) digits = digits.slice(1);
+  return digits.length >= 10 ? "ph_" + digits.slice(-10) : null;
+}
+
+// Saves/updates the checkout form as a client record (one per phone number).
+async function recordClient(delivery, { uid = null, quote = null, deliveryOption = "standard", stage = "checkout", orderId = null } = {}) {
+  const id = clientIdFor(delivery?.phone);
+  if (!id) return;
+  const now = new Date().toISOString();
+  const existing = (await getById("clients", id)) || {};
+  const client = {
+    ...existing,
+    name: delivery.name,
+    phone: delivery.phone,
+    email: delivery.email || existing.email || "",
+    address: delivery.address,
+    city: delivery.city,
+    state: delivery.state,
+    pin: delivery.pin,
+    userid: uid || existing.userid || null,
+    source: existing.source || "checkout",
+    firstSeenAt: existing.firstSeenAt || now,
+    lastActivityAt: now,
+    checkoutCount: Number(existing.checkoutCount || 0),
+    paidOrders: Number(existing.paidOrders || 0),
+    totalSpent: Number(existing.totalSpent || 0),
+    orderIds: Array.isArray(existing.orderIds) ? existing.orderIds : []
+  };
+  delete client.id;
+  if (stage === "checkout") {
+    client.checkoutCount += 1;
+    client.lastCheckoutAt = now;
+    client.lastCart = quote ? {
+      items: (quote.items || []).map(item => ({ name: item.name, quantity: item.quantity, price: item.price, variantName: item.variantName || null })),
+      total: quote.total, deliveryOption
+    } : existing.lastCart || null;
+  } else if (stage === "paid" && orderId && !client.orderIds.includes(orderId)) {
+    client.orderIds = [...client.orderIds, orderId].slice(-100);
+    client.paidOrders += 1;
+    client.totalSpent = Math.round((client.totalSpent + Number(quote?.total || 0)) * 100) / 100;
+    client.lastOrderId = orderId;
+    client.lastOrderAt = now;
+  }
+  client.status = client.paidOrders > 0 ? "Customer" : "Checkout started";
+  await upsertById("clients", id, client);
+}
+
 function deliveryFingerprint(details) {
   return crypto.createHmac("sha256", checkoutSecret).update("delivery:" + JSON.stringify(details)).digest("hex");
 }
@@ -266,6 +316,8 @@ app.post("/create-order", optionalCheckoutAuth, async (req, res) => {
     const ids = [...new Set(cart.map(item => item.id))];
     const catalog = (await Promise.all(ids.map(id => getById("products", id)))).filter(Boolean);
     const quote = buildCheckoutQuote(cart, catalog, { pin: delivery.pin, coupon, deliveryOption });
+    recordClient(delivery, { uid: req.user?.uid || null, quote, deliveryOption: deliveryOption === "express" ? "express" : "standard" })
+      .catch(error => console.error("Client capture error:", error.message || error));
     if (!quote) return res.status(400).json({ error: "Check your PIN code and product availability, then try again." });
     const uid = req.user?.uid || null;
     const order = await razorpay.orders.create({
@@ -352,6 +404,8 @@ app.post("/save-order", optionalCheckoutAuth, async (req, res) => {
       contact: payment.contact || null,
       createdAt: new Date().toISOString()
     });
+    await recordClient(delivery, { uid, quote, stage: "paid", orderId: docId })
+      .catch(error => console.error("Client update error:", error.message || error));
 
     res.json({ success: true, id: docId });
   } catch (error) {
